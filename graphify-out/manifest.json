@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1795800467.6487503,
-    "seen": 1795801231.117919,
-    "ast_hash": "421d728a173f30141c7e92bd4f3d8d73",
+    "mtime": 1795807552.2721343,
+    "seen": 1796208135.1358452,
+    "ast_hash": "99a12f983706990bb7be049b03a34893",
     "semantic_hash": ""
   },
   "docs/releases/v1.1.1.md": {
@@ -1266,9 +1266,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/QuranMushafScreen.kt": {
-    "mtime": 1795785151.1823144,
-    "seen": 1795801231.117919,
-    "ast_hash": "fa5bf3c64e6394b2f9980684ccbd3297",
+    "mtime": 1796207687.9122643,
+    "seen": 1796208135.133877,
+    "ast_hash": "16417ab87a391d57d59b31b41ee21747",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/util/ArabicDigits.kt": {
@@ -1593,6 +1593,12 @@
     "mtime": 1795800420.3326879,
     "seen": 1795801231.117919,
     "ast_hash": "87a7efc77808ea3406a1a4c9531ade2d",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/dailydeeds/reminder/ui/screens/MushafAyahTextTest.kt": {
+    "mtime": 1796207568.6239388,
+    "seen": 1796208135.1348443,
+    "ast_hash": "304ed93c8cf3e4f19b2c152bc42ba60d",
     "semantic_hash": ""
   }
 }

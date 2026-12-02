@@ -83,6 +83,9 @@ import com.dailydeeds.reminder.model.Ayah
 import com.dailydeeds.reminder.ui.components.EmeraldBanner
 import com.dailydeeds.reminder.ui.components.OrnamentDivider
 import com.dailydeeds.reminder.ui.theme.GoldBright
+import com.dailydeeds.reminder.ui.theme.GoldMain
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.unit.em
 import com.dailydeeds.reminder.util.ArabicDigits
 import com.dailydeeds.reminder.viewmodel.QuranViewModel
 import com.dailydeeds.reminder.viewmodel.ToolsViewModel
@@ -93,6 +96,10 @@ import com.dailydeeds.reminder.ui.localNumber
 import com.dailydeeds.reminder.ui.surahDisplayName
 
 private const val AYAH_TAG = "ayah"
+/** The favourite star's size relative to the ayah text (MushafFit measures it the same way). */
+private const val FAVORITE_STAR_SCALE = 1.4f
+/** How strongly a favourite ayah is tinted gold; light enough to keep the text readable in both themes. */
+private const val FAVORITE_TINT_ALPHA = 0.30f
 internal const val MUSHAF_BASMALA = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
 
 /**
@@ -333,11 +340,15 @@ private fun AyahRun(
     onHighlightLaidOut: ((Float) -> Unit)? = null
 ) {
     val marker = MaterialTheme.colorScheme.primary
-    val favoriteMarker = MaterialTheme.colorScheme.tertiary
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val favoriteMarker = if (dark) GoldBright else GoldMain
+    val favoriteBackground = GoldBright.copy(alpha = FAVORITE_TINT_ALPHA)
     val highlightBackground = MaterialTheme.colorScheme.primaryContainer
     val currentTap by rememberUpdatedState(onAyahTap)
-    val text = remember(ayahs, favorites, highlight, marker, favoriteMarker, highlightBackground) {
-        ayahText(ayahs, favorites, highlight, marker, favoriteMarker, highlightBackground) { currentTap(it) }
+    val text = remember(ayahs, favorites, highlight, marker, favoriteMarker, highlightBackground, favoriteBackground) {
+        ayahText(ayahs, favorites, highlight, marker, favoriteMarker, highlightBackground, favoriteBackground) {
+            currentTap(it)
+        }
     }
     val actions = remember(ayahs) {
         ayahs.map { ayah ->
@@ -381,21 +392,27 @@ internal fun ayahText(
     marker: Color,
     favoriteMarker: Color,
     highlightBackground: Color,
+    favoriteBackground: Color = Color.Unspecified,
     onTap: ((Ayah) -> Unit)? = null
 ): AnnotatedString = buildAnnotatedString {
     ayahs.forEachIndexed { i, ayah ->
         val start = length
-        val write: AnnotatedString.Builder.() -> Unit = {
+        val favorite = FavoriteKey.Ayah(ayah.surahNumber, ayah.ayahNumber) in favorites
+        val body: AnnotatedString.Builder.() -> Unit = {
             val highlighted = highlight?.surah == ayah.surahNumber && highlight.ayah == ayah.ayahNumber
             if (highlighted) withStyle(SpanStyle(background = highlightBackground)) { append(ayah.textArabic) }
             else append(ayah.textArabic)
-            val favorite = FavoriteKey.Ayah(ayah.surahNumber, ayah.ayahNumber) in favorites
             append(' ')
+            // A favourite is how a reader marks where they reached, so its star is large and gold, not a letter-sized
+            // mark in the same colour as the ayah numbers.
+            if (favorite) withStyle(SpanStyle(color = favoriteMarker, fontSize = FAVORITE_STAR_SCALE.em)) { append("★") }
             withStyle(SpanStyle(color = if (favorite) favoriteMarker else marker, fontWeight = FontWeight.Bold)) {
-                if (favorite) append("★")
                 append("﴿${ArabicDigits.format(ayah.ayahNumber)}﴾")
             }
         }
+        // The whole favourite ayah is tinted too, so it stands out on a page fitted to the screen.
+        val write: AnnotatedString.Builder.() -> Unit =
+            if (favorite) { { withStyle(SpanStyle(background = favoriteBackground)) { body() } } } else body
         if (onTap == null) write() else {
             withLink(LinkAnnotation.Clickable(tag = "$AYAH_TAG:${ayah.ayahNumber}") { onTap(ayah) }) { write() }
         }

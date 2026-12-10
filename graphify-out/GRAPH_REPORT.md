@@ -1,17 +1,17 @@
-# Graph Report - Daily Reminder  (2026-11-27)
+# Graph Report - Daily Reminder  (2026-12-10)
 
 ## Corpus Check
-- 253 files · ~3,083,983 words
+- 254 files · ~3,085,214 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 33 file(s) not represented in the graph (top: .xml 19, .ttf 5, (none) 3)
 
 ## Summary
-- 2740 nodes · 7543 edges · 162 communities (95 shown, 67 thin omitted)
+- 2761 nodes · 7646 edges · 158 communities (94 shown, 64 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 369 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2c8eaabf`
+- Built from commit: `792cc6b6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,10 +22,10 @@
 - Daily Deeds Reminder 1.1.1
 - PreferencesManager
 - PrayerTimes.kt
-- MainViewModel
+- DeedsRepositoryTest
 - Prayer
-- ToolsViewModel
-- MizanViewModel
+- FavoriteKey
+- QuranReaderScreen.kt
 - Daily Deeds Reminder 1.2.2
 - steps
 - MafatihRepository
@@ -36,32 +36,30 @@
 - ShiaCalendar
 - build_mizan.py
 - Repository Soul & Core Identity
-- assertequals
-- steps
-- LunarMonthsScreen
+- with
+- .reminder
 - NoteWords
 - PrefsStorageInstrumentedTest
 - Wird 1.8.1.4: the adhan can always be stopped, and the place can be changed from the adhan settings (pre-release)
-- PrayerAlarmConfig
-- Ongoing log
+- PrayerContext
+- PrayerTimesScreen
 - CoordinateInput
-- SearchRepositoryTest
+- MafatihRepositoryTest
 - IslamicDecor.kt
-- Astro
 - PrefsStorage
 - TasbihState
 - BackupCodec
 - updates
 - QuranPages
-- SensorEventListener
+- QiblaScreen.kt
 - Wird 1.8.1.5: the Quran page by page, and deleting favourites from the list (pre-release)
-- SearchResultType
-- ReligiousAlarms.kt
-- VoiceViewModel
-- QuranViewModel
+- DayContentKind
 - Place
+- VoiceViewModel
+- WorshipViewModel.kt
+- ToolsViewModel
 - Daily Deeds Reminder 1.2.1
-- Khums.kt
+- KhumsTest
 - Test
 - WeekdayContentScreen.kt
 - ReaderFonts
@@ -71,107 +69,103 @@
 - Google Play listing: draft answers (not submitted)
 - QuranMushafScreen.kt
 - Labels.kt
-- AdhanService.kt
+- PlaceSearch
 - Wird 1.8.0 (formerly Daily Deeds Reminder)
 - Test
 - F-1 — Whole settings file placed in device-protected (direct-boot) storage — **LOW** (privacy / data-minimization)
 - THIRD_PARTY_NOTICES.md
-- BroadcastReceiver
+- .handle
 - Wird 1.8.3: the mushaf with TalkBack, a faster start, safer tasbih and khums (pre-release)
 - WorshipViewModel
 - KhumsDraft
-- PrayerTimesScreen
-- WidgetUpdater.kt
-- MizanViewModel
+- Test
+- ToolsViewModel
+- ToolsViewModel
 - Daily Deeds Reminder 1.3.0
 - Wird 1.8.1: the complete Tafsir al-Mizan
 - Daily Deeds Reminder 1.5.0
-- Wird «ورد»: review findings and improvement plan
-- text
+- FavoritesScreen
+- TodayScreen.kt
 - VoiceAndPolicyTest
-- Wird 1.8.4: the features still missing — resume tile, a full day of qada, blessed-night eves, adhan fade-in (pre-release)
+- QuranResume
 - DataReloadsTest
-- ReaderCounterContent
+- Wird 1.8.4: the features still missing — resume tile, a full day of qada, blessed-night eves, adhan fade-in (pre-release)
+- Deed
 - Test
 - KhumsScreen
-- DayContentKind
+- v1.9.0: UI languages (Arabic, English, Persian)
 - Daily Deeds Reminder 1.6.0
 - VoiceStore
-- AlarmScheduler.kt
+- Wird 1.8.4: the features still missing — resume tile, a full day of qada, blessed-night eves, adhan fade-in (pre-release)
 - .isBootKey
-- MafatihRepositoryTest
+- MizanHeader
 - manifest.json
 - materialtheme
-- Validation
+- TodayHero
 - WorshipViewModel.kt
 - DeedCategory
 - Daily Deeds Reminder 1.7.0
 - Privacy policy / سياسة الخصوصية: Wird / ورد
 - MushafPage
-- ReligiousAlarms.kt
-- FavoritesScreen.kt
-- ReaderHelpers.kt
-- .parse
-- .build
+- PrayerAlarmConfig
+- TodayScreen.kt
+- Theme.kt
+- .open
+- ToolsViewModel.kt
 - MainActivity
-- QuranRepositoryTest.kt
-- ReminderType
+- Distribution: signing, verification, Google Play and Play Protect
+- SettingsScreen
 - Licence of the bundled text datasets
 - MafatihViewModel
-- .contains
+- AdhanFadeTest
 - MushafFit.kt
-- Theme.kt
-- TodayHeader.kt
+- .nearest
+- CounterWidgets.kt
 - QadaFullDayTest
 - Wird 1.8.1.3: switch the adhan for all prayers at once (pre-release)
-- AppNavigation
+- ToolScaffold
 - Wird 1.8.1.1: reliability fixes (pre-release)
-- ArabicNormalizerTest
-- .parse
-- PlacePickerCard
-- TimetablePdf.kt
+- AdhanModelsTest
+- Test
+- UiLanguageLeftoversTest
+- Distribution: signing, verification, Google Play and Play Protect
 - .date
-- DailyReminderReceiver.kt
-- VoicePackDownloader.kt
+- MizanData
+- KhumsYear
 - MushafFitCacheTest
 - merge_stack.sh
-- MizanFormat
-- QuranDataIntegrityTest
+- InputStream
+- PlaceSearch
 - Wird 1.8.1.2: two bundled adhan recordings (pre-release)
 - NoEmptySourceFilesTest.kt
 - Wird 1.8.1.6: small fixes, including a backup regression from 1.8.1.5 (pre-release)
 - Wird 1.8.2: Android 16 target, alarms that survive a restart, high-latitude prayer times (pre-release)
-- SahifaViewModel.kt
-- TasbihScreen
+- SearchViewModel
+- ZahraPanel
 - WeekdayRoute
-- BundledVoicesTest
+- DataReloads
 - LocaleSupport
 - merge_stack.sh
-- .next
-- ReaderLinesTest
-- AppLanguage
-- Wird — APK Static Security Audit
-- BundledVoices
-- DeedCategory
-- Verification
-- .checkAndResetDaily
-- Bundled adhan recordings
-- PrayerWidgetProvider
+- AppSmokeInstrumentedTest.kt
+- CoordinateRoundingTest.kt
+- AppNavigation
+- Findings
+- BootReceiver.kt
+- RtlContent
+- MizanFormat
+- .setUp
+- .refresh
 - AddTo
-- OwnVoiceIdTest
+- PlaceSearchLatinTest
 - AppLanguageTest
-- Security notes
-- NightOccasionsTest
+- MizanHeader
+- .occasionsOn
 - Reason
 - StringResourcesTest
-- ArabicDigitsTest
-- 7. Status after v1.8.1.5, and review round 2
-- Verification
-- AdhanMode
-- .matchesPinnedDigest
-- .of
-- ReaderReadingContent
-- Adhan voice packs
+- ArabicDigits
+- Reason
+- .nearest
+- ReaderCounterScreen
 
 ## God Nodes (most connected - your core abstractions)
 1. `PreferencesManager` - 133 edges
@@ -192,23 +186,19 @@
   docs/security/2026-11-27-apk-audit.md → app/src/main/java/com/dailydeeds/reminder/MainActivity.kt
 - `7.1 Done` --references--> `DataReloads`  [INFERRED]
   docs/IMPROVEMENT_PLAN.md → app/src/main/java/com/dailydeeds/reminder/data/DataReloads.kt
-- `Result files` --references--> `BundledVoicesTest`  [INFERRED]
-  docs/licenses/ADHAN_AUDIO.md → app/src/test/java/com/dailydeeds/reminder/adhan/BundledVoicesTest.kt
 - `Permissions (checked by `VoiceAndPolicyTest`)` --references--> `VoiceAndPolicyTest`  [INFERRED]
   docs/SECURITY.md → app/src/test/java/com/dailydeeds/reminder/adhan/VoiceAndPolicyTest.kt
+- `Verification` --references--> `PrefsStorageInstrumentedTest`  [INFERRED]
+  docs/releases/v1.8.5.md → app/src/androidTest/java/com/dailydeeds/reminder/data/PrefsStorageInstrumentedTest.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (162 total, 67 thin omitted)
+## Communities (158 total, 64 thin omitted)
 
 ### Community 0 - "MizanDataTest"
-Cohesion: 0.05
-Nodes (16): MizanData, MizanStore, MizanFormat, MizanIndexBuilder, MizanEntry, MizanHeader, MizanHit, MizanKind (+8 more)
-
-### Community 1 - "MainActivity.kt"
 Cohesion: 0.06
-Nodes (3): AdhanPlayingBanner(), AppTab, AppTopBar()
+Nodes (14): MizanData, MizanStore, MizanFormat, MizanIndexBuilder, MizanEntry, MizanHeader, MizanHit, MizanKind (+6 more)
 
 ### Community 2 - "Daily Deeds Reminder v1.1.0 release notes"
 Cohesion: 0.08
@@ -219,24 +209,20 @@ Cohesion: 0.50
 Nodes (3): Daily Deeds Reminder 1.1.1, Distribution, Validation
 
 ### Community 5 - "PrayerTimes.kt"
-Cohesion: 0.09
-Nodes (8): PrayerParams, PrayerTimes, Raw, Qibla, PrayerMethodsTest, Ref, PrayerTimesTest, Ref
-
-### Community 6 - "MainViewModel"
-Cohesion: 0.15
-Nodes (9): DeedsRepository, Deed, DeedType, COUNTER, MULTI_STAGE_COUNTER, READING, TasbeehStage, ReaderTopBar() (+1 more)
+Cohesion: 0.05
+Nodes (22): PrayerParams, PrayerTimes, Raw, Qibla, Astro, Ecliptic, Equatorial, Eclipse (+14 more)
 
 ### Community 7 - "Prayer"
-Cohesion: 0.05
-Nodes (23): AlarmWords, ArabicAlarmWords, EnglishAlarmWords, PersianAlarmWords, AlarmText, PrayerAlarmText, PrayerAlarmReceiver, Prayer (+15 more)
+Cohesion: 0.09
+Nodes (9): AlarmWords, ArabicAlarmWords, EnglishAlarmWords, PersianAlarmWords, Prayer, DHUHR, FAJR, ISHA (+1 more)
 
-### Community 8 - "ToolsViewModel"
-Cohesion: 0.05
-Nodes (20): Ayah, FavoriteKey, FavoritesList, Mafatih, Sahifa, Weekday, FavoriteCard(), FavoriteFilter (+12 more)
+### Community 8 - "FavoriteKey"
+Cohesion: 0.08
+Nodes (19): Ayah, FavoriteKey, FavoritesList, Mafatih, Sahifa, Weekday, FavoriteCard(), FavoriteFilter (+11 more)
 
-### Community 9 - "MizanViewModel"
-Cohesion: 0.21
-Nodes (6): Failed, Loading, MizanSearchState, MizanState, MizanViewModel, Ready
+### Community 9 - "QuranReaderScreen.kt"
+Cohesion: 0.15
+Nodes (17): entryTitle(), MizanAyahScreen(), MizanCard(), MizanHomeContent(), MizanHomeScreen(), MizanReaderScreen(), MizanSurahScreen(), ParagraphView() (+9 more)
 
 ### Community 10 - "Daily Deeds Reminder 1.2.2"
 Cohesion: 0.33
@@ -247,20 +233,20 @@ Cohesion: 0.07
 Nodes (26): KEYSTORE_B64, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD, RELEASE_KEYSTORE_PASSWORD, jobs, release, name, on (+18 more)
 
 ### Community 12 - "MafatihRepository"
-Cohesion: 0.12
-Nodes (12): MafatihDataProvider, MafatihRepository, MafatihCategoryType, ADIYAH, AMAL, INDEX, JUMUAH, MUNAJAT (+4 more)
+Cohesion: 0.05
+Nodes (33): MafatihDataProvider, MafatihRepository, MafatihCategoryType, ADIYAH, AMAL, INDEX, JUMUAH, MUNAJAT (+25 more)
 
 ### Community 13 - "DeviceLocation.kt"
-Cohesion: 0.06
-Nodes (17): City, Nearest, PlaceSearch, Found, freshLocation(), hasLocationPermission(), lastKnownLocation(), locateDevice() (+9 more)
+Cohesion: 0.15
+Nodes (9): Found, freshLocation(), hasLocationPermission(), lastKnownLocation(), locateDevice(), LocationOutcome, NoPermission, ServicesOff (+1 more)
 
 ### Community 15 - "Agent Directives & Operational Rules"
 Cohesion: 0.40
 Nodes (4): Agent Directives & Operational Rules, Core Mandatory Workflow, Knowledge graph (graphify): look up first, read second, Quality & Verification Standards
 
 ### Community 18 - "ShiaCalendar"
-Cohesion: 0.10
-Nodes (16): HijriDay, Occasion, OccasionKind, BIRTH, EID, EVENT, MARTYRDOM, NIGHT (+8 more)
+Cohesion: 0.15
+Nodes (14): HijriDay, Occasion, OccasionKind, BIRTH, EID, EVENT, MARTYRDOM, NIGHT (+6 more)
 
 ### Community 19 - "build_mizan.py"
 Cohesion: 0.06
@@ -270,13 +256,13 @@ Nodes (34): android_resources(), circle_path(), crescent_path(), draw_mark(), f(
 Cohesion: 0.40
 Nodes (4): Non-Negotiable Directives, Purpose & Ethos, Repository Soul & Core Identity, Triad of Accountability
 
-### Community 23 - "steps"
+### Community 23 - "with"
 Cohesion: 0.10
 Nodes (20): runs-on, steps, jobs, build, name, on, pull_request, push (+12 more)
 
-### Community 24 - "LunarMonthsScreen"
-Cohesion: 0.20
-Nodes (8): DeedRow(), LunarMonthsData, LunarMonthsScreen(), MonthsList(), section(), LunarMonthDeeds, Section, LunarMonthDeedsTest
+### Community 24 - ".reminder"
+Cohesion: 0.18
+Nodes (4): AlarmText, PrayerAlarmText, AlarmWordsTest, PrayerAlarmTextTest
 
 ### Community 25 - "NoteWords"
 Cohesion: 0.11
@@ -286,32 +272,24 @@ Nodes (10): EclipseType, ANNULAR, HYBRID, PARTIAL, PENUMBRAL, TOTAL, ArabicNoteW
 Cohesion: 0.18
 Nodes (10): Blessed nights on the right evening, Changing the place («another area»), Compatibility notes, New section: «أعمال الأشهر القمرية», Not verified (needs a person with a phone), Occasions added (dates from Mafatih al-Jinan), Other adhan fixes, Stopping the adhan (+2 more)
 
-### Community 29 - "PrayerAlarmConfig"
-Cohesion: 0.24
-Nodes (3): PrayerAlarmConfig, AdhanVoiceChoice, AdhanVoiceChoiceTest
+### Community 29 - "PrayerContext"
+Cohesion: 0.17
+Nodes (5): PrayerContext, Timetable, ImsakPlannerTest, TimetableTest, WidgetModelTest
 
-### Community 30 - "Ongoing log"
-Cohesion: 0.14
-Nodes (14): KeepScreenOn(), GlobalSearchScreen(), SearchResultCard(), MafatihReaderScreen(), GoToPageDialog(), QuranMushafScreen(), QuranReaderScreen(), QuranModeBar() (+6 more)
+### Community 30 - "PrayerTimesScreen"
+Cohesion: 0.18
+Nodes (11): rememberNow(), countdownText(), PrayerTimesScreen(), PrayerStrip(), ResumeTiles(), TodayHero(), TodayWeekdayTiles(), DailyProgressCard() (+3 more)
 
 ### Community 31 - "CoordinateInput"
-Cohesion: 0.20
-Nodes (11): Axis, LATITUDE, LONGITUDE, CoordinateInput, Empty, Invalid, Reason, NOT_A_NUMBER (+3 more)
+Cohesion: 0.21
+Nodes (11): CitySearchDialog(), CoordinateField(), CoordinatesDialog(), Axis, LATITUDE, LONGITUDE, CoordinateInput, Empty (+3 more)
 
 ### Community 33 - "IslamicDecor.kt"
-Cohesion: 0.11
-Nodes (6): CircularProgressBar(), EmeraldBanner(), IslamicPattern(), khatam(), OrnamentDivider(), OrnateTitle()
-
-### Community 34 - "Astro"
-Cohesion: 0.12
-Nodes (14): Astro, Ecliptic, Equatorial, Eclipse, EclipseKind, LUNAR, SOLAR, Eclipses (+6 more)
-
-### Community 36 - "TasbihState"
-Cohesion: 0.12
-Nodes (4): TasbihState, TasbihSafetyTest, TasbihTest, Verification
+Cohesion: 0.14
+Nodes (6): cardBorder(), EmeraldBanner(), IslamicPattern(), khatam(), OrnamentDivider(), OrnateTitle()
 
 ### Community 37 - "BackupCodec"
-Cohesion: 0.22
+Cohesion: 0.27
 Nodes (4): BackupCodec, Error, Import, Ok
 
 ### Community 38 - "updates"
@@ -322,77 +300,81 @@ Nodes (6): interval, updates, directory, package-ecosystem, schedule, version
 Cohesion: 0.21
 Nodes (4): Page, QuranPages, Segment, QuranPagesTest
 
+### Community 40 - "QiblaScreen.kt"
+Cohesion: 0.29
+Nodes (3): QiblaScreen(), rememberTrueHeading(), SensorEventListener
+
 ### Community 41 - "Wird 1.8.1.5: the Quran page by page, and deleting favourites from the list (pre-release)"
 Cohesion: 0.29
 Nodes (6): Compatibility, Deleting favourites from the list, Not verified (needs a person with a phone), The Quran as mushaf pages, Verification, Wird 1.8.1.5: the Quran page by page, and deleting favourites from the list (pre-release)
 
-### Community 42 - "SearchResultType"
-Cohesion: 0.15
+### Community 42 - "DayContentKind"
+Cohesion: 0.17
 Nodes (11): Entry, SearchRepository, SearchResultItem, SearchResultType, ALL, DEEDS, MAFATIH, QURAN (+3 more)
 
-### Community 43 - "ReligiousAlarms.kt"
+### Community 43 - "Place"
 Cohesion: 0.12
-Nodes (12): AdhanPlanner, AlarmKind, IMSAK, MAIN, PRE, PlannedAlarm, scheduleAll(), ReminderTimeCalculator (+4 more)
+Nodes (16): AdhanMode, ADHAN, NOTIFICATION, OFF, SILENT, AdhanPlanner, AlarmKind, IMSAK (+8 more)
 
 ### Community 44 - "VoiceViewModel"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (6): Failed, Idle, Loaded, Loading, RemoteVoicesState, VoiceViewModel
 
 ### Community 47 - "Daily Deeds Reminder 1.2.1"
 Cohesion: 0.33
 Nodes (5): Daily Deeds Reminder 1.2.1, Fixed, Improved, Known limits, Verification
 
-### Community 48 - "Khums.kt"
-Cohesion: 0.16
-Nodes (5): Khums, KhumsInput, KhumsResult, KhumsYear, KhumsTest
+### Community 48 - "KhumsTest"
+Cohesion: 0.42
+Nodes (3): Khums, KhumsInput, KhumsTest
 
-### Community 53 - "ReaderFonts"
-Cohesion: 0.16
-Nodes (3): Range, ReaderFonts, ReaderFontsTest
+### Community 52 - "WeekdayContentScreen.kt"
+Cohesion: 0.09
+Nodes (5): KeepScreenOn(), MafatihReaderScreen(), readerLineShape(), QuranReaderScreen(), RtlContent()
 
 ### Community 54 - "Daily Deeds Reminder 1.4.0"
 Cohesion: 0.33
 Nodes (5): Content, Daily Deeds Reminder 1.4.0, Look and feel, Notes and limits, Verification
 
 ### Community 55 - "AdhanService"
-Cohesion: 0.16
-Nodes (4): AdhanService, Callback, 1.1 The adhan does not stop when you pull down the notification panel, Adhan and alarm reliability
+Cohesion: 0.08
+Nodes (5): AdhanService, Callback, VolumeProvider, 1.1 The adhan does not stop when you pull down the notification panel, Adhan and alarm reliability
 
 ### Community 56 - "QuranRepository"
-Cohesion: 0.19
-Nodes (6): QuranDataProvider, Ayah, RevelationType, MADANI, MAKKI, Surah
+Cohesion: 0.16
+Nodes (7): QuranDataProvider, QuranRepository, Ayah, RevelationType, MADANI, MAKKI, Surah
 
 ### Community 57 - "Google Play listing: draft answers (not submitted)"
 Cohesion: 0.18
 Nodes (10): Content rating and audience, Content rights (read before submitting), Data safety form, Full description (English), Google Play listing: draft answers (not submitted), Graphics (in `branding/play/`), Permission declarations and justifications, Release checklist (+2 more)
 
 ### Community 59 - "Labels.kt"
-Cohesion: 0.21
-Nodes (11): appLocale(), coordinateErrorText(), countdownText(), daysAwayText(), gregorianMonthName(), localNumber(), qadaTitle(), surahDisplayName() (+3 more)
+Cohesion: 0.19
+Nodes (16): appLocale(), coordinateErrorText(), daysAwayText(), gregorianMonthName(), localNumber(), qadaTitle(), surahDisplayName(), surahTitle() (+8 more)
+
+### Community 60 - "PlaceSearch"
+Cohesion: 0.24
+Nodes (3): City, PlaceSearch, PlaceSearchTest
 
 ### Community 61 - "Wird 1.8.0 (formerly Daily Deeds Reminder)"
 Cohesion: 0.22
 Nodes (8): Application id changed: move your data, Google Play preparation (nothing published), Known limits, Name and logo, Release signing and verification, Verification, Why Google warned on every install, Wird 1.8.0 (formerly Daily Deeds Reminder)
 
 ### Community 62 - "Test"
-Cohesion: 0.13
-Nodes (10): QadaEntry, QadaKind, ASR, DHUHR, FAJR, FAST, ISHA, MAGHRIB (+2 more)
+Cohesion: 0.17
+Nodes (9): QadaEntry, QadaKind, ASR, DHUHR, FAJR, FAST, ISHA, MAGHRIB (+1 more)
 
 ### Community 63 - "F-1 — Whole settings file placed in device-protected (direct-boot) storage — **LOW** (privacy / data-minimization)"
-Cohesion: 0.20
+Cohesion: 0.23
 Nodes (7): BootWork, ALL, NONE, PRAYER_ONLY, DirectBoot, DirectBootTest, F-1 — Whole settings file placed in device-protected (direct-boot) storage — **LOW** (privacy / data-minimization)
 
-### Community 65 - "BroadcastReceiver"
-Cohesion: 0.18
-Nodes (6): AdhanActionReceiver, BlessedEveReceiver, BootReceiver, OccasionAlarmReceiver, BroadcastReceiver, Confirmed good (reviewed, no issue)
+### Community 65 - ".handle"
+Cohesion: 0.15
+Nodes (8): AdhanActionReceiver, PrayerAlarmReceiver, BroadcastReceiver, Confirmed good (reviewed, no issue), Executive summary, Prioritized summary, Target artifact, Wird — APK Static Security Audit
 
 ### Community 66 - "Wird 1.8.3: the mushaf with TalkBack, a faster start, safer tasbih and khums (pre-release)"
-Cohesion: 0.17
-Nodes (11): A faster cold start, Backup import, Compatibility, Khums, Mafatih and Sahifa reader, Not verified (needs a person with a phone), Qibla, Small fixes (+3 more)
-
-### Community 69 - "PrayerTimesScreen"
-Cohesion: 0.17
-Nodes (11): buildRows(), Entry, Header, ItemRow(), ListRow, mafatihRows(), SearchField(), MafatihScreen() (+3 more)
+Cohesion: 0.15
+Nodes (12): A faster cold start, Backup import, Compatibility, Khums, Mafatih and Sahifa reader, Not verified (needs a person with a phone), Qibla, Small fixes (+4 more)
 
 ### Community 72 - "Daily Deeds Reminder 1.3.0"
 Cohesion: 0.33
@@ -406,39 +388,47 @@ Nodes (6): Known limits, Licence correction, Tafsir al-Mizan, complete, Verifica
 Cohesion: 0.33
 Nodes (5): Daily Deeds Reminder 1.5.0, New structure, Search, settings and fixes, Verification, What changed in the Mafatih tab
 
-### Community 75 - "Wird «ورد»: review findings and improvement plan"
-Cohesion: 0.20
-Nodes (9): 1.2 You can't set the prayer times to another area, 1. Your two notes, 2. Other findings, 3. Feature improvements found in the code, 4. Proposed release order, 5. Checked and found clean, 6. Open questions for you, Rest of the app (+1 more)
+### Community 75 - "FavoritesScreen"
+Cohesion: 0.13
+Nodes (14): 2. Other findings, 3. Feature improvements found in the code, 4. Proposed release order, 5. Checked and found clean, 6. Open questions for you, 7.1 Done, 7.2 Still open from sections 2 and 3, 7.3 New findings (round 2) (+6 more)
 
-### Community 76 - "text"
-Cohesion: 0.10
-Nodes (3): canScheduleExactAlarms(), PermissionHealthCard(), HubEntry
+### Community 77 - "VoiceAndPolicyTest"
+Cohesion: 0.06
+Nodes (17): BundledVoice, BundledVoices, ParseResult, RemoteVoice, VoiceManifest, VoiceUrlPolicy, BundledVoicesTest, OwnVoiceIdTest (+9 more)
 
-### Community 78 - "Wird 1.8.4: the features still missing — resume tile, a full day of qada, blessed-night eves, adhan fade-in (pre-release)"
-Cohesion: 0.07
-Nodes (20): AdhanFade, Kind, AYAH, PAGE, SURAH, QuranResume, Target, AdhanFadeTest (+12 more)
+### Community 78 - "QuranResume"
+Cohesion: 0.19
+Nodes (7): Kind, AYAH, PAGE, SURAH, QuranResume, Target, QuranResumeTest
 
-### Community 81 - "ReaderCounterContent"
-Cohesion: 0.40
-Nodes (3): CounterOrb(), CounterStageRow(), ReaderCounterContent()
+### Community 80 - "Wird 1.8.4: the features still missing — resume tile, a full day of qada, blessed-night eves, adhan fade-in (pre-release)"
+Cohesion: 0.17
+Nodes (11): Adhan, Backup import, Blessed nights, Compatibility, Make-up prayers (qada), Not verified (needs a person with a phone), The Quran, Today (+3 more)
+
+### Community 81 - "Deed"
+Cohesion: 0.26
+Nodes (6): DeedsRepository, Deed, TasbeehStage, CounterOrb(), CounterStageRow(), ReaderCounterContent()
 
 ### Community 82 - "Test"
 Cohesion: 0.18
-Nodes (4): AlarmGuard, PendingSnoozes, AlarmGuardTest, PendingSnoozesTest
+Nodes (3): PendingSnoozes, AlarmGuardTest, PendingSnoozesTest
 
 ### Community 83 - "KhumsScreen"
 Cohesion: 0.16
-Nodes (16): AyatScreen(), EclipseCard(), AmountField(), KhumsScreen(), money(), NumberDialog(), QadaScreen(), Cell() (+8 more)
+Nodes (17): appLanguage(), AyatScreen(), EclipseCard(), AmountField(), KhumsScreen(), money(), NumberDialog(), QadaScreen() (+9 more)
 
-### Community 84 - "DayContentKind"
-Cohesion: 0.19
-Nodes (7): WeekdayRepository, DayContent, DayContentKind, DUA, ZIYARAT, WeekdayRepositoryTest, Not in v1.9.0
+### Community 84 - "v1.9.0: UI languages (Arabic, English, Persian)"
+Cohesion: 0.25
+Nodes (3): WeekdayRepository, DayContent, WeekdayRepositoryTest
 
 ### Community 85 - "Daily Deeds Reminder 1.6.0"
 Cohesion: 0.25
 Nodes (7): Adhan, Daily Deeds Reminder 1.6.0, Known limits, Prayer times, Security, Verification, Voices
 
-### Community 92 - "Validation"
+### Community 86 - "VoiceStore"
+Cohesion: 0.17
+Nodes (3): fetchManifest(), Installed, VoiceStore
+
+### Community 92 - "TodayHero"
 Cohesion: 0.21
 Nodes (5): ColorSchemeContrastTest, Daily Deeds Reminder 1.2.0, Distribution, Key Features, Validation
 
@@ -451,28 +441,28 @@ Cohesion: 0.50
 Nodes (3): English, Privacy policy / سياسة الخصوصية: Wird / ورد, العربية
 
 ### Community 97 - "MushafPage"
-Cohesion: 0.33
-Nodes (6): AyahActionsDialog(), AyahRun(), ayahShareText(), ayahText(), MushafPage(), SurahTitle()
+Cohesion: 0.26
+Nodes (8): AyahActionsDialog(), AyahRun(), ayahShareText(), ayahText(), GoToPageDialog(), MushafPage(), QuranMushafScreen(), SurahTitle()
 
-### Community 98 - "ReligiousAlarms.kt"
-Cohesion: 0.14
-Nodes (7): CalcMethod, CUSTOM, LEVA, TEHRAN, PrayerSettings, VoiceIds, AdhanModelsTest
+### Community 98 - "PrayerAlarmConfig"
+Cohesion: 0.06
+Nodes (14): AdhanFade, AdhanGlobalSettings, CalcMethod, CUSTOM, LEVA, TEHRAN, PrayerAlarmConfig, PrayerSettings (+6 more)
 
-### Community 100 - "ReaderHelpers.kt"
-Cohesion: 0.21
-Nodes (3): rememberStrongBuzz(), ScreenOnHolds, vibratorOf()
+### Community 99 - "TodayScreen.kt"
+Cohesion: 0.09
+Nodes (5): DeedType, COUNTER, MULTI_STAGE_COUNTER, READING, canScheduleExactAlarms()
 
-### Community 102 - ".build"
-Cohesion: 0.36
-Nodes (4): DailyNote, DailyNotes, DailyNotesConfig, DailyNotesTest
+### Community 100 - "Theme.kt"
+Cohesion: 0.06
+Nodes (7): rememberStrongBuzz(), ScreenOnHolds, vibratorOf(), findActivity(), DailyReminderTheme(), TimetablePdf, Review findings carried forward (review of stages 0-2)
 
-### Community 103 - "MainActivity"
-Cohesion: 0.13
-Nodes (8): MainActivity, ReaderCounterScreen(), DailyReminderTheme(), RtlContent(), Design (stage 0, done), Rules, Stages (one commit each, a full build after each stage or two), v1.9.0: UI languages (Arabic, English, Persian)
+### Community 102 - "ToolsViewModel.kt"
+Cohesion: 0.19
+Nodes (5): OccasionAlarmReceiver, DailyNote, DailyNotes, DailyNotesConfig, DailyNotesTest
 
-### Community 105 - "ReminderType"
-Cohesion: 0.18
-Nodes (13): ReminderSettings, ReminderType, BEDTIME, EVENING, MORNING, NIGHT, THURSDAY, LanguagePicker() (+5 more)
+### Community 105 - "SettingsScreen"
+Cohesion: 0.26
+Nodes (8): PermissionHealthCard(), LanguagePicker(), NoteText(), ReminderSettingCard(), SectionTitle(), SettingsCard(), SettingsScreen(), WorshipHubScreen()
 
 ### Community 106 - "Licence of the bundled text datasets"
 Cohesion: 0.40
@@ -480,35 +470,39 @@ Nodes (4): Copyright of the original works, Licence of the bundled text datasets
 
 ### Community 109 - "MushafFit.kt"
 Cohesion: 0.15
-Nodes (4): fitMushafFontSize(), MushafFitCache, MushafFitKey, MushafLayout
-
-### Community 111 - "TodayHeader.kt"
-Cohesion: 0.14
-Nodes (9): DeedCard(), cardBorder(), rememberNow(), PrayerStrip(), ResumeTiles(), TodayHero(), TodayWeekdayTiles(), DailyProgressCard() (+1 more)
+Nodes (5): fitMushafFontSize(), MushafFitCache, MushafFitKey, MushafLayout, Ongoing log
 
 ### Community 113 - "Wird 1.8.1.3: switch the adhan for all prayers at once (pre-release)"
 Cohesion: 0.29
 Nodes (6): Install, Not verified (needs a person with a phone), Rights of the adhan recordings, Switching between adhans, Verification, Wird 1.8.1.3: switch the adhan for all prayers at once (pre-release)
 
-### Community 114 - "AppNavigation"
-Cohesion: 0.15
-Nodes (17): QuranRepository, AppNavigation(), CalendarScreen(), MizanAyahScreen(), MizanCard(), MizanHomeContent(), MizanHomeScreen(), MizanReaderScreen() (+9 more)
+### Community 114 - "ToolScaffold"
+Cohesion: 0.20
+Nodes (6): CalendarScreen(), ToolScaffold(), Box2(), Title(), VoicePacksScreen(), Design (stage 0, done)
 
 ### Community 115 - "Wird 1.8.1.1: reliability fixes (pre-release)"
 Cohesion: 0.22
 Nodes (8): App, Install, Known and unchanged, Not verified on a device (no physical phone available), Prayer alarms, Security and hardening, Verification, Wird 1.8.1.1: reliability fixes (pre-release)
 
-### Community 117 - ".parse"
-Cohesion: 0.24
-Nodes (5): ParseResult, RemoteVoice, VoiceManifest, VoiceUrlPolicy, fetchManifest()
+### Community 119 - "Distribution: signing, verification, Google Play and Play Protect"
+Cohesion: 0.20
+Nodes (9): Distribution: signing, verification, Google Play and Play Protect, Google Play preparation (not published yet), Google's developer verification, Identity, If Play Protect still flags a build, Moving from the old debug build, Releasing, The signing key (+1 more)
 
-### Community 118 - "PlacePickerCard"
-Cohesion: 0.32
-Nodes (4): PlacePickerCard(), CitySearchDialog(), CoordinateField(), CoordinatesDialog()
+### Community 120 - ".date"
+Cohesion: 0.16
+Nodes (5): AppLanguage, ARABIC, ENGLISH, PERSIAN, CalendarNamesTest
+
+### Community 121 - "MizanData"
+Cohesion: 0.14
+Nodes (9): ReminderSettings, ReminderType, BEDTIME, EVENING, MORNING, NIGHT, THURSDAY, ReminderWording (+1 more)
 
 ### Community 124 - "merge_stack.sh"
-Cohesion: 0.46
-Nodes (7): Heading(), PrayerSettingsScreen(), SettingsBox(), Stepper(), SwitchRow(), voiceLabel(), VoiceMenu()
+Cohesion: 0.22
+Nodes (10): PlacePickerCard(), Heading(), PrayerSettingsScreen(), SettingsBox(), Stepper(), SwitchRow(), voiceLabel(), VoiceMenu() (+2 more)
+
+### Community 126 - "PlaceSearch"
+Cohesion: 0.24
+Nodes (5): QuranDataIntegrityTest, Progress, Remaining, v1.2.1 corrective release (2026-10-07), Verification limits
 
 ### Community 127 - "Wird 1.8.1.2: two bundled adhan recordings (pre-release)"
 Cohesion: 0.25
@@ -522,43 +516,39 @@ Nodes (5): Compatibility, Fixes, Not verified (needs a person with a phone), Ver
 Cohesion: 0.25
 Nodes (7): Alarms, Compatibility, Not verified (needs a person with a phone), Platform, Prayer times, Verification, Wird 1.8.2: Android 16 target, alarms that survive a restart, high-latitude prayer times (pre-release)
 
-### Community 132 - "TasbihScreen"
+### Community 131 - "SearchViewModel"
+Cohesion: 0.18
+Nodes (3): LazyViewModels, SahifaViewModel, SearchViewModel
+
+### Community 132 - "ZahraPanel"
 Cohesion: 0.29
 Nodes (6): ClearCountDialog(), CounterButton(), TasbihScreen(), ZahraPanel(), Stage, ZahraStages
 
-### Community 137 - ".next"
-Cohesion: 0.27
-Nodes (3): PrayerTimesScreen(), PrayerInstant, PrayerScheduleTest
+### Community 133 - "WeekdayRoute"
+Cohesion: 0.17
+Nodes (6): DayContentKind, DUA, ZIYARAT, ReminderTimeCalculator, WeekdayRoute, WeekdayRouteTest
 
-### Community 138 - "ReaderLinesTest"
-Cohesion: 0.44
-Nodes (3): readerBlocks(), readerLines(), ReaderLinesTest
+### Community 139 - "AppNavigation"
+Cohesion: 0.22
+Nodes (5): AdhanPlayingBanner(), AppNavigation(), AppTopBar(), DaySelectorRow(), WeekdayContentScreen()
 
-### Community 139 - "AppLanguage"
-Cohesion: 0.20
-Nodes (6): DaySelectorRow(), WeekdayContentScreen(), AppLanguage, ARABIC, ENGLISH, PERSIAN
+### Community 140 - "Findings"
+Cohesion: 0.67
+Nodes (3): F-3 — `MainActivity` is exported and accepts intent extras from any app — **INFO** (by design; no data exposure), F-4 — `androidx.profileinstaller.ProfileInstallReceiver` exported — **INFO** (library component, permission-protected), Findings
 
-### Community 140 - "Wird — APK Static Security Audit"
-Cohesion: 0.25
-Nodes (7): Executive summary, F-3 — `MainActivity` is exported and accepts intent extras from any app — **INFO** (by design; no data exposure), F-4 — `androidx.profileinstaller.ProfileInstallReceiver` exported — **INFO** (library component, permission-protected), Findings, Prioritized summary, Target artifact, Wird — APK Static Security Audit
-
-### Community 142 - "DeedCategory"
+### Community 142 - "RtlContent"
 Cohesion: 0.18
 Nodes (10): DeedCategory, AFTER_PRAYER, ALL, ANYTIME, BEDTIME, MORNING_EVENING, NIGHT, QURAN (+2 more)
 
-### Community 143 - "Verification"
+### Community 143 - "MizanFormat"
 Cohesion: 0.33
 Nodes (5): Compatibility, Not verified (needs a person with a phone), Verification, What changed, Wird 1.8.5: privacy and supply-chain hardening (pre-release)
-
-### Community 145 - "Bundled adhan recordings"
-Cohesion: 0.40
-Nodes (4): Bundled adhan recordings, Processing, Result files, Where they come from
 
 ### Community 147 - "AddTo"
 Cohesion: 0.67
 Nodes (3): AddTo, Bulk, QadaDialog
 
-### Community 150 - "Security notes"
+### Community 150 - "MizanHeader"
 Cohesion: 0.22
 Nodes (7): Backup import, Components, Dependencies, Network, Permissions (checked by `VoiceAndPolicyTest`), Security notes, Signing
 
@@ -566,41 +556,41 @@ Nodes (7): Backup import, Components, Dependencies, Network, Permissions (checke
 Cohesion: 0.25
 Nodes (8): Reason, EMPTY, NO_VALID_DATA, NOT_A_BACKUP, OTHER_APP, TOO_LARGE, TOO_MANY_ENTRIES, UNSUPPORTED_VERSION
 
-### Community 155 - "7. Status after v1.8.1.5, and review round 2"
-Cohesion: 0.29
-Nodes (7): 7.1 Done, 7.2 Still open from sections 2 and 3, 7.3 New findings (round 2), 7.4 Small features worth adding, 7.5 Proposed release order (replaces section 4), 7.6 Checked and found clean (round 2), 7. Status after v1.8.1.5, and review round 2
+### Community 153 - "StringResourcesTest"
+Cohesion: 0.21
+Nodes (5): StringResourcesTest, Not in v1.9.0, Rules, Stages (one commit each, a full build after each stage or two), v1.9.0: UI languages (Arabic, English, Persian)
 
-### Community 156 - "Verification"
-Cohesion: 0.29
-Nodes (6): Compatibility, Known limits, Not verified (needs a person with a phone), Verification, What changed, Wird 1.9.0: the app in Arabic, English and Persian (pre-release)
+### Community 155 - "Reason"
+Cohesion: 0.67
+Nodes (3): Reason, NOT_A_NUMBER, OUT_OF_RANGE
 
-### Community 157 - "AdhanMode"
-Cohesion: 0.33
-Nodes (5): AdhanMode, ADHAN, NOTIFICATION, OFF, SILENT
+### Community 156 - ".nearest"
+Cohesion: 0.20
+Nodes (7): NoteWordsTest, Compatibility, Known limits, Not verified (needs a person with a phone), Verification, What changed, Wird 1.9.0: the app in Arabic, English and Persian (pre-release)
 
-### Community 161 - "Adhan voice packs"
-Cohesion: 0.50
-Nodes (3): Adding a voice, Adhan voice packs, Rights gate
+### Community 160 - "ReaderCounterScreen"
+Cohesion: 0.20
+Nodes (4): ReaderCounterScreen(), ReaderReadingContent(), ReaderTextCard(), ReaderTopBar()
 
 ## Knowledge Gaps
 - **110 isolated node(s):** `OFF`, `SILENT`, `NOTIFICATION`, `ADHAN`, `LEVA` (+105 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 686 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **67 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 687 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Ongoing log` connect `Ongoing log` to `SahifaViewModel.kt`, `PreferencesManager`, `WeekdayRoute`, `BundledVoicesTest`, `Prayer`, `ToolsViewModel`, `LocaleSupport`, `ReaderLinesTest`, `AppLanguage`, `MafatihRepository`, `BundledVoices`, `MizanViewModel`, `PrayerSettingsScreen.kt`, `BlessedEvesTest`, `OwnVoiceIdTest`, `assertequals`, `LunarMonthsScreen`, `NoteWords`, `ArabicDigitsTest`, `PrefsStorageInstrumentedTest`, `PrayerAlarmConfig`, `CoordinateInput`, `PrefsStorage`, `TasbihState`, `BackupCodec`, `QuranPages`, `SearchResultType`, `ReligiousAlarms.kt`, `QuranViewModel`, `Test`, `AdhanService`, `QuranRepository`, `Test`, `F-1 — Whole settings file placed in device-protected (direct-boot) storage — **LOW** (privacy / data-minimization)`, `BroadcastReceiver`, `KhumsDraft`, `PrayerTimesScreen`, `MizanViewModel`, `VoiceAndPolicyTest`, `Wird 1.8.4: the features still missing — resume tile, a full day of qada, blessed-night eves, adhan fade-in (pre-release)`, `DataReloadsTest`, `VoiceStore`, `.isBootKey`, `MainActivity`, `MafatihViewModel`, `MushafFit.kt`, `QadaFullDayTest`, `AppNavigation`, `PlacePickerCard`, `MushafFitCacheTest`, `QuranDataIntegrityTest`?**
-  _High betweenness centrality (0.172) - this node is a cross-community bridge._
+- **Why does `Ongoing log` connect `MushafFit.kt` to `SearchViewModel`, `PreferencesManager`, `WeekdayRoute`, `DataReloads`, `Prayer`, `FavoriteKey`, `LocaleSupport`, `QuranReaderScreen.kt`, `MafatihRepository`, `BootReceiver.kt`, `PrayerSettingsScreen.kt`, `BlessedEvesTest`, `.reminder`, `NoteWords`, `ArabicDigits`, `PrefsStorageInstrumentedTest`, `CoordinateInput`, `PrefsStorage`, `TasbihState`, `BackupCodec`, `QuranPages`, `DayContentKind`, `Place`, `WorshipViewModel.kt`, `ToolsViewModel`, `Test`, `WeekdayContentScreen.kt`, `AdhanService`, `QuranRepository`, `Labels.kt`, `Test`, `F-1 — Whole settings file placed in device-protected (direct-boot) storage — **LOW** (privacy / data-minimization)`, `KhumsDraft`, `ToolsViewModel`, `VoiceAndPolicyTest`, `QuranResume`, `DataReloadsTest`, `VoiceStore`, `.isBootKey`, `MushafPage`, `PrayerAlarmConfig`, `MainActivity`, `MafatihViewModel`, `QadaFullDayTest`, `.date`, `MushafFitCacheTest`, `merge_stack.sh`, `PlaceSearch`?**
+  _High betweenness centrality (0.177) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `PreferencesManager` (e.g. with `.aFreshInstallRoutesKeysToTheRightStore()` and `.backupRoundTripsAcrossBothStores()`) actually correct?**
   _`PreferencesManager` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `OFF`, `SILENT`, `NOTIFICATION` to the rest of the system?**
   _110 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `MizanDataTest` be split into smaller, more focused modules?**
-  _Cohesion score 0.0532724505327245 - nodes in this community are weakly interconnected._
-- **Why does `PreferencesManager` connect `PreferencesManager` to `MainActivity.kt`, `TasbihScreen`, `MainViewModel`, `LocaleSupport`, `ToolsViewModel`, `Prayer`, `.checkAndResetDaily`, `PrayerSettingsScreen.kt`, `Security notes`, `PrefsStorageInstrumentedTest`, `PrayerAlarmConfig`, `Ongoing log`, `PrefsStorage`, `TasbihState`, `BackupCodec`, `ReligiousAlarms.kt`, `QuranViewModel`, `Place`, `Khums.kt`, `ReaderFonts`, `AdhanService`, `AdhanService.kt`, `Test`, `BroadcastReceiver`, `WorshipViewModel`, `KhumsDraft`, `WidgetUpdater.kt`, `MizanViewModel`, `Test`, `AlarmScheduler.kt`, `.isBootKey`, `ReligiousAlarms.kt`, `MainActivity`, `ReminderType`, `MafatihViewModel`, `DailyReminderReceiver.kt`, `VoicePackDownloader.kt`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
+  _Cohesion score 0.055130784708249496 - nodes in this community are weakly interconnected._
+- **Why does `PreferencesManager` connect `PreferencesManager` to `MainActivity.kt`, `ZahraPanel`, `DeedsRepositoryTest`, `LocaleSupport`, `FavoriteKey`, `.setUp`, `PrayerSettingsScreen.kt`, `MizanHeader`, `PrefsStorageInstrumentedTest`, `WorshipViewModel.kt`, `PrefsStorage`, `TasbihState`, `Place`, `WorshipViewModel.kt`, `ToolsViewModel`, `ReaderFonts`, `AdhanService`, `Test`, `.handle`, `WorshipViewModel`, `KhumsDraft`, `ToolsViewModel`, `ToolsViewModel`, `DataReloadsTest`, `Test`, `Wird 1.8.4: the features still missing — resume tile, a full day of qada, blessed-night eves, adhan fade-in (pre-release)`, `PrayerAlarmConfig`, `ToolsViewModel.kt`, `MainActivity`, `MafatihViewModel`, `MushafFit.kt`, `MizanData`, `KhumsYear`?**
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `Prayer` (e.g. with `Progress` and `Stages (one commit each, a full build after each stage or two)`) actually correct?**
   _`Prayer` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `MainActivity.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.05689900426742532 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06439393939393939 - nodes in this community are weakly interconnected._

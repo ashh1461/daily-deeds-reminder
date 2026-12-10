@@ -495,4 +495,26 @@
     <string name="dhikr_night" translatable="false">اللهم يا مغير الأحوال غير حالي إلى أحسن حال</string>
     <string name="dhikr_bedtime" translatable="false">ولكم فيها جمال حين تريحون وحين تسرحون</string>
     <string name="place_near">قرب %1$s</string>
+    <!-- v1.9.1: category names, Mizan and mushaf wording that were still Arabic in the English and Persian UI -->
+    <string name="deed_category_morning_evening">صباحاً ومساءً</string>
+    <string name="deed_category_after_prayer">عقيب الصلوات</string>
+    <string name="deed_category_tasbeeh">أذكار وتسابيح</string>
+    <string name="deed_category_quran">آيات وسور</string>
+    <string name="deed_category_anytime">في أي وقت</string>
+    <string name="deed_category_night">في الليل</string>
+    <string name="deed_category_bedtime">قبل النوم</string>
+    <string name="deed_category_thursday">صباح الخميس</string>
+    <string name="mafatih_category_adiyah">الأدعية</string>
+    <string name="mafatih_category_ziyarat">الزيارات</string>
+    <string name="mafatih_category_munajat">المناجاة</string>
+    <string name="mafatih_category_taqibat">التعقيبات</string>
+    <string name="mafatih_category_jumuah">أعمال الجمعة</string>
+    <string name="mafatih_category_amal">أعمال الشهور</string>
+    <string name="mafatih_category_index">الفهرس</string>
+    <string name="mizan_ayah">الآية %1$s</string>
+    <string name="mizan_ayahs">الآيات %1$s – %2$s</string>
+    <string name="mizan_page_marker">الجزء %1$s · الصفحة %2$s</string>
+    <string name="mushaf_ayah_action">الآية %1$s: المفضلة والتفسير</string>
+    <string name="ayah_share_citation">(سورة %1$s، الآية %2$s)</string>
+    <string name="ayah_clip_label">آية</string>
 </resources>

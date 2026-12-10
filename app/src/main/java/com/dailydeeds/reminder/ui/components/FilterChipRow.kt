@@ -14,6 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.dailydeeds.reminder.model.DeedCategory
+import androidx.compose.ui.res.stringResource
+import com.dailydeeds.reminder.ui.labelRes
 
 @Composable
 fun FilterChipRow(
@@ -37,7 +39,7 @@ fun FilterChipRow(
                 onClick = { onCategorySelected(category) },
                 label = {
                     Text(
-                        text = category.titleArabic,
+                        text = stringResource(category.labelRes),
                         style = MaterialTheme.typography.labelLarge
                     )
                 },

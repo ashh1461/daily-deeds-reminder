@@ -19,6 +19,9 @@ import java.util.Locale
 import com.dailydeeds.reminder.model.Surah
 import com.dailydeeds.reminder.model.RevelationType
 import com.dailydeeds.reminder.model.SearchResultType
+import com.dailydeeds.reminder.model.DayContentKind
+import com.dailydeeds.reminder.model.DeedCategory
+import com.dailydeeds.reminder.model.MafatihCategoryType
 import com.dailydeeds.reminder.util.ArabicDigits
 import com.dailydeeds.reminder.util.AppLanguage
 
@@ -123,13 +126,20 @@ fun appLanguage(): AppLanguage = AppLanguage.fromTag(appLocale().language) ?: Ap
 @Composable
 fun gregorianMonthName(month: Int): String = Month.of(month).getDisplayName(TextStyle.FULL, appLocale())
 
-/** A number in the app language's digits: Western in English, Arabic-Indic otherwise (as before v1.9.0). */
+/** A number in the app language's digits: Western in English, Persian in Persian, Arabic-Indic in Arabic. */
 @Composable
-fun localNumber(n: Int): String = if (appLocale().language == "en") n.toString() else ArabicDigits.format(n)
+fun localNumber(n: Int): String = ArabicDigits.forLanguage(n, appLocale().language)
+
+/** The surah's name for UI chrome in [language]: its English name in English, the Arabic name otherwise. */
+fun Surah.displayName(language: String): String = if (language == "en") nameEnglish else nameArabic
 
 /** The surah's name for UI chrome: its English name in the English UI, the Arabic name otherwise. */
 @Composable
-fun surahDisplayName(surah: Surah): String = if (appLocale().language == "en") surah.nameEnglish else surah.nameArabic
+fun surahDisplayName(surah: Surah): String = surah.displayName(appLocale().language)
+
+/** "Surah Al-Faatiha" / «سورة الفاتحة» / «سوره الفاتحة»: the surah as a heading in the app language. */
+@Composable
+fun surahTitle(surah: Surah): String = stringResource(R.string.surah_title, surahDisplayName(surah))
 
 @get:StringRes
 val RevelationType.labelRes: Int
@@ -147,6 +157,40 @@ val SearchResultType.labelRes: Int
         SearchResultType.SAHIFA -> R.string.tab_sahifa_title
         SearchResultType.WEEKDAY -> R.string.search_type_weekday
         SearchResultType.DEEDS -> R.string.search_type_deeds
+    }
+
+@get:StringRes
+val DeedCategory.labelRes: Int
+    get() = when (this) {
+        DeedCategory.ALL -> R.string.search_type_all
+        DeedCategory.MORNING_EVENING -> R.string.deed_category_morning_evening
+        DeedCategory.AFTER_PRAYER -> R.string.deed_category_after_prayer
+        DeedCategory.TASBEEH -> R.string.deed_category_tasbeeh
+        DeedCategory.QURAN -> R.string.deed_category_quran
+        DeedCategory.ANYTIME -> R.string.deed_category_anytime
+        DeedCategory.NIGHT -> R.string.deed_category_night
+        DeedCategory.BEDTIME -> R.string.deed_category_bedtime
+        DeedCategory.THURSDAY -> R.string.deed_category_thursday
+    }
+
+@get:StringRes
+val MafatihCategoryType.labelRes: Int
+    get() = when (this) {
+        MafatihCategoryType.ADIYAH -> R.string.mafatih_category_adiyah
+        MafatihCategoryType.ZIYARAT -> R.string.mafatih_category_ziyarat
+        MafatihCategoryType.MUNAJAT -> R.string.mafatih_category_munajat
+        MafatihCategoryType.TAQIBAT -> R.string.mafatih_category_taqibat
+        MafatihCategoryType.JUMUAH -> R.string.mafatih_category_jumuah
+        MafatihCategoryType.AMAL -> R.string.mafatih_category_amal
+        MafatihCategoryType.INDEX -> R.string.mafatih_category_index
+        MafatihCategoryType.SAHIFA -> R.string.tab_sahifa_title
+    }
+
+@get:StringRes
+val DayContentKind.labelRes: Int
+    get() = when (this) {
+        DayContentKind.DUA -> R.string.hub_duas
+        DayContentKind.ZIYARAT -> R.string.hub_ziyarat
     }
 
 /** "today", "tomorrow" or "in N days". */

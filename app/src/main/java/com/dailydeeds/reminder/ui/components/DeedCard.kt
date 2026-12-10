@@ -32,6 +32,7 @@ import com.dailydeeds.reminder.model.Deed
 import com.dailydeeds.reminder.model.DeedType
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.labelRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +81,7 @@ fun DeedCard(
                 }
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(deed.category.titleArabic, style = MaterialTheme.typography.labelMedium,
+                Text(stringResource(deed.category.labelRes), style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary)
                 Text(deed.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(deed.subtitle, style = MaterialTheme.typography.bodyMedium,

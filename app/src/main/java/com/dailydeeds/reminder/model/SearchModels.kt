@@ -20,5 +20,7 @@ data class SearchResultItem(
     val weekdayKind: DayContentKind? = null,
     /** The day of a weekday du'a or ziyarah, so the result opens on that day's text. */
     val weekdayDay: java.time.DayOfWeek? = null,
-    val deedId: Int? = null
+    val deedId: Int? = null,
+    /** True for a whole-surah result, whose snippet describes the surah; false for an ayah or any other result. */
+    val isSurah: Boolean = false
 )

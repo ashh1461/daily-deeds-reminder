@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.dailydeeds.reminder.model.Deed
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.labelRes
 
 @Composable
 internal fun ReaderReadingContent(
@@ -80,7 +81,7 @@ internal fun ReaderReadingContent(
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Text(
-                    text = deed.category.titleArabic,
+                    text = stringResource(deed.category.labelRes),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary

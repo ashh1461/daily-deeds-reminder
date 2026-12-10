@@ -64,12 +64,29 @@ import com.dailydeeds.reminder.viewmodel.MizanViewModel
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.localNumber
+import com.dailydeeds.reminder.model.Surah
+import com.dailydeeds.reminder.ui.appLocale
+import com.dailydeeds.reminder.ui.displayName
+import com.dailydeeds.reminder.ui.surahDisplayName
+import com.dailydeeds.reminder.ui.surahTitle
 import com.dailydeeds.reminder.ui.theme.RtlContent
 
-private fun rangeLabel(h: MizanHeader) = if (h.from == h.to) "الآية ${h.from}" else "الآيات ${h.from} – ${h.to}"
+@Composable
+private fun rangeLabel(h: MizanHeader): String =
+    if (h.from == h.to) stringResource(R.string.mizan_ayah, localNumber(h.from))
+    else stringResource(R.string.mizan_ayahs, localNumber(h.from), localNumber(h.to))
 
+/** A section's place ("Surah Al-Baqara · Verses 1 – 5") in the app language; other entries keep the book's own title. */
+@Composable
 private fun entryTitle(h: MizanHeader, surahName: (Int) -> String): String =
-    if (h.kind == MizanKind.SECTION) "سورة ${surahName(h.surah)} · ${rangeLabel(h)}" else h.title
+    if (h.kind == MizanKind.SECTION) "${stringResource(R.string.surah_title, surahName(h.surah))} · ${rangeLabel(h)}" else h.title
+
+/** Surah number to its name in the app language, for section titles. */
+@Composable
+private fun rememberSurahNames(surahs: List<Surah>): Map<Int, String> {
+    val language = appLocale().language
+    return remember(surahs, language) { surahs.associate { it.number to it.displayName(language) } }
+}
 
 @Composable
 private fun StatusBox(state: MizanState, onRetry: () -> Unit, content: @Composable (MizanData) -> Unit) {
@@ -112,7 +129,7 @@ private fun MizanHomeContent(
     onOpenEntry: (Int, Int) -> Unit
 ) {
     val surahs = remember { QuranRepository().getAllSurahs() }
-    val names = remember(surahs) { surahs.associate { it.number to it.nameArabic } }
+    val names = rememberSurahNames(surahs)
     val search by viewModel.search.collectAsState()
     var text by rememberSaveable { mutableStateOf(search.query) }
 
@@ -177,7 +194,7 @@ private fun MizanHomeContent(
             items(surahs, key = { it.number }) { surah ->
                 val count = data.sectionsOf(surah.number).size
                 MizanCard(
-                    title = "${surah.number}. سورة ${surah.nameArabic}",
+                    title = "${localNumber(surah.number)}. ${surahTitle(surah)}",
                     subtitle = stringResource(R.string.mizan_sections_count, count.toString()),
                     onClick = { onOpenSurah(surah.number) }
                 )
@@ -221,7 +238,8 @@ fun MizanSurahScreen(
     onNavigateBack: () -> Unit
 ) {
     val state by viewModel.state.collectAsState()
-    val name = remember(surah) { QuranRepository().getSurahByNumber(surah)?.nameArabic.orEmpty() }
+    val surahModel = remember(surah) { QuranRepository().getSurahByNumber(surah) }
+    val name = surahModel?.let { surahDisplayName(it) }.orEmpty()
     ToolScaffold(stringResource(R.string.mizan_surah_title, name), onNavigateBack) {
         StatusBox(state, viewModel::load) { data ->
             val sections = remember(data, surah) { data.sectionsOf(surah) }
@@ -284,7 +302,7 @@ private fun ParagraphView(p: MizanParagraph, fontSp: Float) {
             Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Text(
-                    "الجزء ${parts.getOrNull(0)} · الصفحة ${parts.getOrNull(1)}",
+                    stringResource(R.string.mizan_page_marker, parts.getOrNull(0).orEmpty(), parts.getOrNull(1).orEmpty()),
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -319,7 +337,7 @@ fun MizanReaderScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val fontSp by viewModel.fontSp.collectAsState()
-    val names = remember { QuranRepository().getAllSurahs().associate { it.number to it.nameArabic } }
+    val names = rememberSurahNames(remember { QuranRepository().getAllSurahs() })
     val data = (state as? MizanState.Ready)?.data
     val title = data?.header(entryId)?.let { entryTitle(it, { n -> names[n].orEmpty() }) } ?: stringResource(R.string.hub_mizan)
 

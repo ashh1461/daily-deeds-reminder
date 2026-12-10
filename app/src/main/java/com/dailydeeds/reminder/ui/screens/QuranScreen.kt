@@ -45,11 +45,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.dailydeeds.reminder.util.ArabicDigits
 import com.dailydeeds.reminder.model.RevelationType
+import com.dailydeeds.reminder.model.Surah
 import com.dailydeeds.reminder.viewmodel.QuranViewModel
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.localNumber
 import com.dailydeeds.reminder.ui.labelRes
+import com.dailydeeds.reminder.ui.appLocale
+import com.dailydeeds.reminder.ui.surahTitle
 
 @Composable
 fun QuranScreen(
@@ -144,13 +147,13 @@ fun QuranScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(horizontalAlignment = Alignment.End) {
                                 Text(
-                                    text = "سورة ${surah.nameArabic}",
+                                    text = surahTitle(surah),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = stringResource(R.string.quran_english_juz, surah.nameEnglish, surah.juzStart.toString()),
+                                    text = stringResource(R.string.quran_english_juz, otherName(surah), surah.juzStart.toString()),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -214,3 +217,7 @@ private fun QuranModeBar(
         }
     }
 }
+
+/** The surah's second name under its heading: the Arabic name in the English UI, the English name otherwise. */
+@Composable
+private fun otherName(surah: Surah): String = if (appLocale().language == "en") surah.nameArabic else surah.nameEnglish

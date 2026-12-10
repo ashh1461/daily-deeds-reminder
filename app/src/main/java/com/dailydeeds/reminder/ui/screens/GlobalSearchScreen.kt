@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +44,10 @@ import com.dailydeeds.reminder.viewmodel.SearchViewModel
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.labelRes
+import com.dailydeeds.reminder.data.QuranRepository
+import com.dailydeeds.reminder.ui.localNumber
+import com.dailydeeds.reminder.ui.surahDisplayName
+import com.dailydeeds.reminder.ui.surahTitle
 
 @Composable
 fun GlobalSearchScreen(
@@ -170,6 +175,7 @@ private fun SearchResultCard(
     item: SearchResultItem,
     onClick: () -> Unit
 ) {
+    val wording = resultWording(item)
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -210,7 +216,7 @@ private fun SearchResultCard(
                 }
 
                 Text(
-                    text = item.title,
+                    text = wording.first,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -221,12 +227,31 @@ private fun SearchResultCard(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = item.snippet,
+                text = wording.second,
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Right,
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+}
+
+/**
+ * A result's title and snippet. The repository words Quran results in Arabic, so a surah's name and place are worded
+ * here in the app language; an ayah's own text stays as it is, and other results show the book's own titles.
+ */
+@Composable
+private fun resultWording(item: SearchResultItem): Pair<String, String> {
+    val number = item.surahNumber
+    val surah = remember(number) { number?.let { QuranRepository().getSurahByNumber(it) } }
+    if (item.type != SearchResultType.QURAN || surah == null) return item.title to item.snippet
+    return if (item.isSurah) {
+        surahTitle(surah) to stringResource(
+            R.string.quran_surah_meta, stringResource(surah.revelationType.labelRes),
+            surah.ayahCount.toString(), surah.juzStart.toString()
+        )
+    } else {
+        stringResource(R.string.favorites_ayah_title, surahDisplayName(surah), localNumber(item.ayahNumber ?: 1)) to item.snippet
     }
 }

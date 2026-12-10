@@ -482,4 +482,26 @@
     <string name="reminder_thursday_message">هنگام بیرون رفتن برای طلب حاجت: آخر سوره آل عمران، آیة الکرسی، سوره قدر و سوره حمد.</string>
     <string name="widget_next_prayer">نماز بعدی: %1$s</string>
     <string name="place_near">نزدیک %1$s</string>
+    <!-- v1.9.1: category names, Mizan and mushaf wording that were still Arabic in the English and Persian UI -->
+    <string name="deed_category_morning_evening">صبح و شام</string>
+    <string name="deed_category_after_prayer">تعقیب نمازها</string>
+    <string name="deed_category_tasbeeh">اذکار و تسبیحات</string>
+    <string name="deed_category_quran">آیات و سوره‌ها</string>
+    <string name="deed_category_anytime">هر زمان</string>
+    <string name="deed_category_night">شب‌هنگام</string>
+    <string name="deed_category_bedtime">پیش از خواب</string>
+    <string name="deed_category_thursday">صبح پنجشنبه</string>
+    <string name="mafatih_category_adiyah">ادعیه</string>
+    <string name="mafatih_category_ziyarat">زیارات</string>
+    <string name="mafatih_category_munajat">مناجات‌ها</string>
+    <string name="mafatih_category_taqibat">تعقیبات</string>
+    <string name="mafatih_category_jumuah">اعمال جمعه</string>
+    <string name="mafatih_category_amal">اعمال ماه‌ها</string>
+    <string name="mafatih_category_index">فهرست</string>
+    <string name="mizan_ayah">آیه %1$s</string>
+    <string name="mizan_ayahs">آیات %1$s – %2$s</string>
+    <string name="mizan_page_marker">جلد %1$s · صفحه %2$s</string>
+    <string name="mushaf_ayah_action">آیه %1$s: گزینه‌های علاقه‌مندی و تفسیر</string>
+    <string name="ayah_share_citation">(سوره %1$s، آیه %2$s)</string>
+    <string name="ayah_clip_label">آیه</string>
 </resources>

@@ -52,6 +52,7 @@ import com.dailydeeds.reminder.viewmodel.MafatihViewModel
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.theme.RtlContent
+import com.dailydeeds.reminder.ui.labelRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,7 +86,7 @@ fun MafatihReaderScreen(
                             style = MaterialTheme.typography.titleMedium
                         )
                         Text(
-                            text = currentItem.category.titleArabic,
+                            text = stringResource(currentItem.category.labelRes),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

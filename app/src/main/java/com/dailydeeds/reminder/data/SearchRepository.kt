@@ -68,7 +68,8 @@ class SearchRepository(
                     title = "سورة ${surah.nameArabic} (${surah.nameEnglish})",
                     snippet = "سورة ${surah.revelationType.arabicName}، عدد آياتها ${surah.ayahCount}، في الجزء ${surah.juzStart}",
                     surahNumber = surah.number,
-                    ayahNumber = 1
+                    ayahNumber = 1,
+                    isSurah = true
                 )
             }
             for (ayah in quranRepo.getAyahsForSurah(surah.number)) {

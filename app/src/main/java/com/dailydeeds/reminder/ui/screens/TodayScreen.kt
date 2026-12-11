@@ -40,6 +40,7 @@ import com.dailydeeds.reminder.viewmodel.MainViewModel
 import com.dailydeeds.reminder.viewmodel.ToolsViewModel
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.labelRes
 
 /**
  * The "اليوم" tab: hero, today's prayers, today's dua and ziyarah, resume tiles and then the daily deeds.
@@ -86,7 +87,7 @@ fun TodayScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    selectedCategory.titleArabic,
+                    stringResource(selectedCategory.labelRes),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)

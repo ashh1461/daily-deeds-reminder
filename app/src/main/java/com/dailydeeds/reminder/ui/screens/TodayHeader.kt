@@ -129,7 +129,7 @@ fun PrayerStrip(tools: ToolsViewModel, onClick: () -> Unit, modifier: Modifier =
                         .padding(vertical = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(prayer.nameArabic, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(prayer.labelRes), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         time?.format(HOUR_MINUTE) ?: "—",
                         style = MaterialTheme.typography.titleMedium,

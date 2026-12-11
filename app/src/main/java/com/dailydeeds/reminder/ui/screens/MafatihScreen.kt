@@ -25,6 +25,7 @@ import com.dailydeeds.reminder.model.MafatihCategoryType
 import com.dailydeeds.reminder.viewmodel.MafatihViewModel
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.labelRes
 
 /** The Mafatih al-Jinan tab: thematic chips over the complete book, plus the chapter index. */
 @Composable
@@ -40,7 +41,7 @@ fun MafatihScreen(
     val rows = remember(items) { buildRows(items) }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp)) {
-        SearchField(searchQuery, stringResource(R.string.search_in, selectedCategory.titleArabic), viewModel::onSearchQueryChanged)
+        SearchField(searchQuery, stringResource(R.string.search_in, stringResource(selectedCategory.labelRes)), viewModel::onSearchQueryChanged)
 
         Spacer(Modifier.height(10.dp))
 
@@ -51,7 +52,7 @@ fun MafatihScreen(
                     onClick = { viewModel.selectCategory(category) },
                     label = {
                         Text(
-                            text = category.titleArabic,
+                            text = stringResource(category.labelRes),
                             fontWeight = if (category == selectedCategory) FontWeight.Bold else FontWeight.Normal
                         )
                     },

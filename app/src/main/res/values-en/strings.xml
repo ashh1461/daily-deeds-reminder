@@ -481,4 +481,26 @@
     <string name="reminder_thursday_message">When going out to seek a need: the end of Al Imran, Ayat al-Kursi, al-Qadr and al-Fatihah.</string>
     <string name="widget_next_prayer">Next prayer: %1$s</string>
     <string name="place_near">near %1$s</string>
+    <!-- v1.9.1: category names, Mizan and mushaf wording that were still Arabic in the English and Persian UI -->
+    <string name="deed_category_morning_evening">Morning and evening</string>
+    <string name="deed_category_after_prayer">After the prayers</string>
+    <string name="deed_category_tasbeeh">Dhikr and tasbih</string>
+    <string name="deed_category_quran">Verses and surahs</string>
+    <string name="deed_category_anytime">Any time</string>
+    <string name="deed_category_night">At night</string>
+    <string name="deed_category_bedtime">Before sleep</string>
+    <string name="deed_category_thursday">Thursday morning</string>
+    <string name="mafatih_category_adiyah">Duas</string>
+    <string name="mafatih_category_ziyarat">Ziyarat</string>
+    <string name="mafatih_category_munajat">Munajat</string>
+    <string name="mafatih_category_taqibat">After-prayer duas</string>
+    <string name="mafatih_category_jumuah">Friday deeds</string>
+    <string name="mafatih_category_amal">Monthly deeds</string>
+    <string name="mafatih_category_index">Index</string>
+    <string name="mizan_ayah">Verse %1$s</string>
+    <string name="mizan_ayahs">Verses %1$s – %2$s</string>
+    <string name="mizan_page_marker">Volume %1$s · page %2$s</string>
+    <string name="mushaf_ayah_action">Verse %1$s: favorite and tafsir options</string>
+    <string name="ayah_share_citation">(Surah %1$s, verse %2$s)</string>
+    <string name="ayah_clip_label">Verse</string>
 </resources>

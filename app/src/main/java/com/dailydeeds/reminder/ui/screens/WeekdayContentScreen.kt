@@ -68,6 +68,7 @@ import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.theme.RtlContent
 import com.dailydeeds.reminder.calendar.CalendarNames
 import com.dailydeeds.reminder.ui.appLanguage
+import com.dailydeeds.reminder.ui.labelRes
 
 /**
  * شاشة الأدعية أو الزيارات الأسبوعية: شريط أيام الأسبوع (مع تمييز اليوم الحالي)
@@ -106,7 +107,7 @@ fun WeekdayContentScreen(
                 title = {
                     Column {
                         Text(
-                            text = kind.titleArabic,
+                            text = stringResource(kind.labelRes),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 21.sp

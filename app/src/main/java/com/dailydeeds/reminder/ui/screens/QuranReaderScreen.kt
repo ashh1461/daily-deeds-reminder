@@ -66,6 +66,7 @@ import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.localNumber
 import com.dailydeeds.reminder.ui.labelRes
+import com.dailydeeds.reminder.ui.surahTitle
 import com.dailydeeds.reminder.ui.theme.RtlContent
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -114,7 +115,7 @@ fun QuranReaderScreen(
                 title = {
                     Column(horizontalAlignment = Alignment.End, modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            text = "سورة ${currentSurah.nameArabic}",
+                            text = surahTitle(currentSurah),
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleMedium
                         )

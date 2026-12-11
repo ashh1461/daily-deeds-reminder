@@ -91,6 +91,8 @@ import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.localNumber
 import com.dailydeeds.reminder.ui.surahDisplayName
+import com.dailydeeds.reminder.ui.appLocale
+import com.dailydeeds.reminder.ui.displayName
 
 private const val AYAH_TAG = "ayah"
 internal const val MUSHAF_BASMALA = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
@@ -339,9 +341,13 @@ private fun AyahRun(
     val text = remember(ayahs, favorites, highlight, marker, favoriteMarker, highlightBackground) {
         ayahText(ayahs, favorites, highlight, marker, favoriteMarker, highlightBackground) { currentTap(it) }
     }
-    val actions = remember(ayahs) {
+    val context = LocalContext.current
+    val language = appLocale().language
+    val actions = remember(ayahs, language) {
         ayahs.map { ayah ->
-            CustomAccessibilityAction("الآية ${ArabicDigits.format(ayah.ayahNumber)}: المفضلة والتفسير") {
+            CustomAccessibilityAction(
+                context.getString(R.string.mushaf_ayah_action, ArabicDigits.forLanguage(ayah.ayahNumber, language))
+            ) {
                 currentTap(ayah)
                 true
             }
@@ -412,11 +418,16 @@ private fun AyahActionsDialog(
     onOpenMizan: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val surahName = remember(ayah.surahNumber, ayah.page) {
-        QuranPages.page(ayah.page).segments.firstOrNull { it.surah.number == ayah.surahNumber }?.surah?.nameArabic.orEmpty()
+    val language = appLocale().language
+    val surahName = remember(ayah.surahNumber, ayah.page, language) {
+        QuranPages.page(ayah.page).segments.firstOrNull { it.surah.number == ayah.surahNumber }?.surah?.displayName(language).orEmpty()
     }
     val context = LocalContext.current
-    val shareText = remember(ayah, surahName) { ayahShareText(ayah, surahName) }
+    val shareText = remember(ayah, surahName, language) {
+        ayahShareText(
+            ayah, context.getString(R.string.ayah_share_citation, surahName, ArabicDigits.forLanguage(ayah.ayahNumber, language))
+        )
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.favorites_ayah_title, surahName, localNumber(ayah.ayahNumber))) },
@@ -427,7 +438,7 @@ private fun AyahActionsDialog(
                 Row {
                     TextButton(onClick = {
                         context.getSystemService(ClipboardManager::class.java)
-                            ?.setPrimaryClip(ClipData.newPlainText("آية", shareText))
+                            ?.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.ayah_clip_label), shareText))
                         // Android 13 and later confirm a copy on their own.
                         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                             Toast.makeText(context, context.getString(R.string.ayah_copied), Toast.LENGTH_SHORT).show()
@@ -454,9 +465,12 @@ private fun AyahActionsDialog(
     )
 }
 
-/** The ayah with its number and its place, as copied or shared. */
-internal fun ayahShareText(ayah: Ayah, surahName: String): String =
-    "${ayah.textArabic} ﴿${ArabicDigits.format(ayah.ayahNumber)}﴾\n(سورة $surahName، الآية ${ArabicDigits.format(ayah.ayahNumber)})"
+/**
+ * The ayah with its number, as copied or shared, then [citation]: its place in the app language. The ayah and its
+ * marker stay as the mushaf prints them.
+ */
+internal fun ayahShareText(ayah: Ayah, citation: String): String =
+    "${ayah.textArabic} ﴿${ArabicDigits.format(ayah.ayahNumber)}﴾\n$citation"
 
 /** Jump by page number (1-604) or juz (1-30); Arabic-Indic digits are accepted. */
 @Composable

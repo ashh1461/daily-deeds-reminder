@@ -60,15 +60,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/components/DeedCard.kt": {
-    "mtime": 1795773126.6436348,
-    "seen": 1795801231.117919,
-    "ast_hash": "2eedf4708564a6be9d2f53fcb2b3e5dc",
+    "mtime": 1796923794.005033,
+    "seen": 1796925552.377749,
+    "ast_hash": "3a5e33f3fab326d03f48d31462bb5efc",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/components/FilterChipRow.kt": {
-    "mtime": 1791137816.6986508,
-    "seen": 1795768874.0929103,
-    "ast_hash": "e6be879d1e0321d798ae9700b2efb413",
+    "mtime": 1796923794.005033,
+    "seen": 1796925552.377749,
+    "ast_hash": "b90c5eb522679a99863523570b9708c1",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/ReaderCounterScreen.kt": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/WeekdayContentScreen.kt": {
-    "mtime": 1795792295.4678042,
-    "seen": 1795801231.117919,
-    "ast_hash": "27451cf3fc8a5d834f4772d5fd87f801",
+    "mtime": 1796923794.0203762,
+    "seen": 1796925552.377749,
+    "ast_hash": "935a7c0bd0e44c740bfd01f5ac4f4931",
     "semantic_hash": ""
   },
   "app/src/test/java/com/dailydeeds/reminder/data/WeekdayRepositoryTest.kt": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/ReaderReadingContent.kt": {
-    "mtime": 1795785101.3893745,
-    "seen": 1795801231.117919,
-    "ast_hash": "223542fdcb417e7c3d257d83e870b080",
+    "mtime": 1796923794.005033,
+    "seen": 1796925552.377749,
+    "ast_hash": "ad08c3dcd3713a8511153a86c13e2045",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/ReaderTextCard.kt": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "progress.md": {
-    "mtime": 1795800467.6487503,
-    "seen": 1795801231.117919,
-    "ast_hash": "421d728a173f30141c7e92bd4f3d8d73",
+    "mtime": 1795807552.2721343,
+    "seen": 1796925552.377749,
+    "ast_hash": "99a12f983706990bb7be049b03a34893",
     "semantic_hash": ""
   },
   "docs/releases/v1.1.1.md": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/data/SearchRepository.kt": {
-    "mtime": 1795683017.9279404,
-    "seen": 1795768874.0929103,
-    "ast_hash": "3b878f6d37d3478fd15a3e0e81d1b3e0",
+    "mtime": 1796924043.0320113,
+    "seen": 1796925552.377749,
+    "ast_hash": "5fd4b96cd1aaf01d70ac08efb57df7f2",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/model/MafatihModels.kt": {
@@ -306,39 +306,39 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/model/SearchModels.kt": {
-    "mtime": 1795683003.5747905,
-    "seen": 1795768874.0929103,
-    "ast_hash": "6829e3643ceb0f79b76749d5876ac566",
+    "mtime": 1796924043.0309556,
+    "seen": 1796925552.377749,
+    "ast_hash": "4e80e2a730f6066c69c8c9520f012358",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/GlobalSearchScreen.kt": {
-    "mtime": 1795785101.4062746,
-    "seen": 1795801231.117919,
-    "ast_hash": "3451768ca75a24c1288eb3851e75612b",
+    "mtime": 1796924060.392622,
+    "seen": 1796925552.377749,
+    "ast_hash": "f14fe91ebf7cb4ce37854787417c3900",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/MafatihReaderScreen.kt": {
-    "mtime": 1795785101.4062746,
-    "seen": 1795801231.117919,
-    "ast_hash": "28aae1728d3fa34d05184621232b42ad",
+    "mtime": 1796923794.005033,
+    "seen": 1796925552.377749,
+    "ast_hash": "bdee1db1a77db9067ec9c09523e45374",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/MafatihScreen.kt": {
-    "mtime": 1795785101.4040093,
-    "seen": 1795801231.117919,
-    "ast_hash": "bf129fde708de2aaf42cd90789548126",
+    "mtime": 1796923794.005033,
+    "seen": 1796925552.377749,
+    "ast_hash": "ae0680cc3e5c1bd16d140a81bf7a7124",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/QuranReaderScreen.kt": {
-    "mtime": 1795785438.648987,
-    "seen": 1795801231.117919,
-    "ast_hash": "0e19f8c862f6edb0a99f139cc81d7ffa",
+    "mtime": 1796923872.8401058,
+    "seen": 1796925552.377749,
+    "ast_hash": "84178738cb06573d4d0098a36382dc7e",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/QuranScreen.kt": {
-    "mtime": 1795785438.648987,
-    "seen": 1795801231.117919,
-    "ast_hash": "0ea2d3a0cf8dc4119156ebfba7de2f36",
+    "mtime": 1796923891.76816,
+    "seen": 1796925552.377749,
+    "ast_hash": "2ae1761c2172ed3a3645b0d85fa9c0c9",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/util/ArabicNormalizer.kt": {
@@ -414,8 +414,8 @@
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1791986866.310483,
-    "seen": 1795768874.0919857,
+    "mtime": 1796923477.0528872,
+    "seen": 1796925552.377749,
     "ast_hash": "f7e36c3817c3ec5f5b85e472285298bc",
     "semantic_hash": ""
   },
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/FavoritesScreen.kt": {
-    "mtime": 1795785438.6470659,
-    "seen": 1795801231.117919,
-    "ast_hash": "a2c4c8e24649efad0e92a8dff09fdb0b",
+    "mtime": 1796924322.625519,
+    "seen": 1796925552.377749,
+    "ast_hash": "74a4b5b40b1a2dd6f4c383e2a88931e6",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/PrayerTimesScreen.kt": {
@@ -642,15 +642,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/TodayHeader.kt": {
-    "mtime": 1795792295.4678042,
-    "seen": 1795801231.117919,
-    "ast_hash": "040e190577064c1e9cbf546cefc25cd3",
+    "mtime": 1796924322.625519,
+    "seen": 1796925552.377749,
+    "ast_hash": "239751e91d9a0afd48128919f0d091a0",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/TodayScreen.kt": {
-    "mtime": 1795773126.6436348,
-    "seen": 1795801231.117919,
-    "ast_hash": "f6ba1dec84a9da475b360544a0bb01ad",
+    "mtime": 1796923794.017692,
+    "seen": 1796925552.377749,
+    "ast_hash": "ed0ebf853622dcf2b620231849bb4e61",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/WorshipHubScreen.kt": {
@@ -732,8 +732,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/service/AdhanService.kt": {
-    "mtime": 1795790329.6521027,
-    "seen": 1795801231.117919,
+    "mtime": 1796923477.0528872,
+    "seen": 1796925552.377749,
     "ast_hash": "67a9b52b8db91481dce7e9e99426b3ea",
     "semantic_hash": ""
   },
@@ -1050,15 +1050,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/MizanScreens.kt": {
-    "mtime": 1795785438.6499977,
-    "seen": 1795801231.117919,
-    "ast_hash": "ec26b78e174eea19696fd354c7e7375b",
+    "mtime": 1796923842.8237631,
+    "seen": 1796925552.377749,
+    "ast_hash": "642aada820a394af6d50b778e5fa461e",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/viewmodel/MizanViewModel.kt": {
-    "mtime": 1791986866.5145738,
-    "seen": 1795768874.0929103,
-    "ast_hash": "47748768a4f4f0fed81981abd8366051",
+    "mtime": 1796923842.8247716,
+    "seen": 1796925552.377749,
+    "ast_hash": "602deef3edaaf0295d3d433675a81751",
     "semantic_hash": ""
   },
   "app/src/test/java/com/dailydeeds/reminder/NoEmptySourceFilesTest.kt": {
@@ -1266,15 +1266,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/screens/QuranMushafScreen.kt": {
-    "mtime": 1795785151.1823144,
-    "seen": 1795801231.117919,
-    "ast_hash": "fa5bf3c64e6394b2f9980684ccbd3297",
+    "mtime": 1796923872.8379169,
+    "seen": 1796925552.377749,
+    "ast_hash": "e0c4cfb64a3fe6fe7a87932fd145fdfb",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/util/ArabicDigits.kt": {
-    "mtime": 1795680601.770939,
-    "seen": 1795768874.0929103,
-    "ast_hash": "05c453405f0b4e38ff4453baba5587f0",
+    "mtime": 1796923708.2571547,
+    "seen": 1796925552.377749,
+    "ast_hash": "002d284c2d40e8dbd2c7093dd513fa04",
     "semantic_hash": ""
   },
   "app/src/test/java/com/dailydeeds/reminder/data/QuranPagesTest.kt": {
@@ -1284,9 +1284,9 @@
     "semantic_hash": ""
   },
   "app/src/test/java/com/dailydeeds/reminder/util/ArabicDigitsTest.kt": {
-    "mtime": 1795680601.7877562,
-    "seen": 1795768874.0939064,
-    "ast_hash": "77994f3a7f07a84d5cda18ed8b087230",
+    "mtime": 1796923947.0426645,
+    "seen": 1796925552.377749,
+    "ast_hash": "1c0650c5d6f01117ecd896e4d496b54e",
     "semantic_hash": ""
   },
   "docs/releases/v1.8.1.5.md": {
@@ -1326,8 +1326,8 @@
     "semantic_hash": ""
   },
   "app/src/androidTest/java/com/dailydeeds/reminder/data/PrefsStorageInstrumentedTest.kt": {
-    "mtime": 1795766776.1452267,
-    "seen": 1795768874.0919857,
+    "mtime": 1796923477.0528872,
+    "seen": 1796925552.377749,
     "ast_hash": "d77ecebf8f914522a87fdad28d6f8078",
     "semantic_hash": ""
   },
@@ -1524,9 +1524,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/ui/Labels.kt": {
-    "mtime": 1795792295.4678042,
-    "seen": 1795801231.117919,
-    "ast_hash": "03e2c286d80af56afd08a4d15a3afe37",
+    "mtime": 1796923740.4533734,
+    "seen": 1796925552.377749,
+    "ast_hash": "b319a83919fdebf0cf478204f28eba67",
     "semantic_hash": ""
   },
   "app/src/main/java/com/dailydeeds/reminder/util/AppLanguage.kt": {
@@ -1593,6 +1593,12 @@
     "mtime": 1795800420.3326879,
     "seen": 1795801231.117919,
     "ast_hash": "87a7efc77808ea3406a1a4c9531ade2d",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/dailydeeds/reminder/ui/UiLanguageLeftoversTest.kt": {
+    "mtime": 1796925050.8953116,
+    "seen": 1796925552.377749,
+    "ast_hash": "5b7fe37ab5fba742a5b240a1fd31fbdf",
     "semantic_hash": ""
   }
 }

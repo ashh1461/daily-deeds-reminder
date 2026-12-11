@@ -14,6 +14,25 @@ class ArabicDigitsTest {
     }
 
     @Test
+    fun formatsWithPersianDigits() {
+        // Persian four, five and six differ from the Arabic-Indic ones (٤٥٦).
+        assertEquals("۴۵۶", ArabicDigits.formatPersian(456))
+        assertEquals("۶۰۴", ArabicDigits.formatPersian(604))
+    }
+
+    @Test
+    fun picksTheDigitsOfEachUiLanguage() {
+        assertEquals("604", ArabicDigits.forLanguage(604, "en"))
+        assertEquals("۶۰۴", ArabicDigits.forLanguage(604, "fa"))
+        assertEquals("٦٠٤", ArabicDigits.forLanguage(604, "ar"))
+    }
+
+    @Test
+    fun persianDigitsParseBack() {
+        assertEquals(456, ArabicDigits.parsePositive(ArabicDigits.formatPersian(456)))
+    }
+
+    @Test
     fun parsesLatinArabicAndPersianDigits() {
         assertEquals(604, ArabicDigits.parsePositive("604"))
         assertEquals(604, ArabicDigits.parsePositive("٦٠٤"))

@@ -52,6 +52,8 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import com.dailydeeds.reminder.R
 import com.dailydeeds.reminder.ui.appLocale
+import com.dailydeeds.reminder.ui.displayName
+import com.dailydeeds.reminder.ui.labelRes
 import androidx.compose.ui.platform.LocalContext
 import com.dailydeeds.reminder.model.Surah
 
@@ -102,16 +104,12 @@ fun FavoritesScreen(
     // Rows are built outside composition, so the strings they need are resolved here (the activity's context
     // carries the app language; changing it recreates the screen).
     val context = LocalContext.current
-    val english = appLocale().language == "en"
-    val sahifaLabel = stringResource(R.string.tab_sahifa_title)
-    val rows = remember(favorites) {
+    val language = appLocale().language
+    val rows = remember(favorites, language) {
         val ayahTitle = { s: Surah, n: Int ->
-            context.getString(
-                R.string.favorites_ayah_title, if (english) s.nameEnglish else s.nameArabic,
-                if (english) n.toString() else ArabicDigits.format(n)
-            )
+            context.getString(R.string.favorites_ayah_title, s.displayName(language), ArabicDigits.forLanguage(n, language))
         }
-        favorites.mapNotNull { favoriteRow(it, quran, mafatih, ayahTitle, sahifaLabel) }
+        favorites.mapNotNull { favoriteRow(it, quran, mafatih, ayahTitle) { res -> context.getString(res) } }
     }
 
     var chosenFilter by rememberSaveable { mutableStateOf(FavoriteFilter.ALL) }
@@ -220,7 +218,7 @@ private fun favoriteRow(
     quran: QuranRepository,
     mafatih: MafatihRepository,
     ayahTitle: (Surah, Int) -> String,
-    sahifaLabel: String
+    label: (Int) -> String
 ): FavoriteRow? = when (key) {
     is FavoriteKey.Ayah -> {
         val s = quran.getSurahByNumber(key.surah)
@@ -229,11 +227,11 @@ private fun favoriteRow(
             FavoriteRow(key, ayahTitle(s, key.ayah), a.textArabic)
         } else null
     }
-    is FavoriteKey.Mafatih -> mafatih.getItemById(key.itemId)?.let { FavoriteRow(key, it.title, it.category.titleArabic) }
-    is FavoriteKey.Sahifa -> mafatih.getItemById(key.itemId)?.let { FavoriteRow(key, it.title, sahifaLabel) }
+    is FavoriteKey.Mafatih -> mafatih.getItemById(key.itemId)?.let { FavoriteRow(key, it.title, label(it.category.labelRes)) }
+    is FavoriteKey.Sahifa -> mafatih.getItemById(key.itemId)?.let { FavoriteRow(key, it.title, label(R.string.tab_sahifa_title)) }
     is FavoriteKey.Weekday -> {
         val c = WeekdayRepository.get(key.kind, key.day)
-        FavoriteRow(key, c.title, key.kind.titleArabic)
+        FavoriteRow(key, c.title, label(key.kind.labelRes))
     }
 }
 

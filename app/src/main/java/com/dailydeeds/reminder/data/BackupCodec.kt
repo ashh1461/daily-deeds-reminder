@@ -21,8 +21,10 @@ object BackupCodec {
 
     private val ALLOWED_KEYS = listOf(
         Regex("^pref_favorites$"),
-        Regex("^pref_last_(surah|mafatih|sahifa)$"),
-        Regex("^pref_(theme_mode|haptics_enabled|hijri_offset|occasion_reminder|adhan_global|prayer_settings|prayer_reminder_enabled)$"),
+        Regex("^pref_last_(surah|mafatih|sahifa|page|ayah)$"),
+        Regex("^pref_(quran_pages_mode|mushaf_fit)$"),
+        Regex("^pref_font_(quran|mafatih|mushaf)$"),
+        Regex("^pref_(theme_mode|haptics_enabled|hijri_offset|occasion_reminder|blessed_eve_enabled|adhan_global|prayer_settings|prayer_reminder_enabled)$"),
         Regex("^pref_place_(name|lat|lng|zone)$"),
         Regex("^pref_alarm_cfg_[1-4]$"),
         Regex("^pref_(morning|evening|night|bedtime|thursday)_(reminder_enabled|hour|minute)$"),
@@ -34,7 +36,11 @@ object BackupCodec {
 
     sealed class Import {
         class Ok(val entries: Map<String, Any>, val skipped: Int) : Import()
-        class Error(val message: String) : Import()
+        class Error(val reason: Reason) : Import()
+    }
+
+    /** Why a file was refused; the UI words it in the app language. */
+    enum class Reason { TOO_LARGE, NOT_A_BACKUP, OTHER_APP, UNSUPPORTED_VERSION, EMPTY, TOO_MANY_ENTRIES, NO_VALID_DATA
     }
 
     /** [all] is `SharedPreferences.getAll()`; keys that are not part of the backup are left out. */
@@ -58,16 +64,16 @@ object BackupCodec {
     }
 
     fun parse(text: String): Import {
-        if (text.length > MAX_BYTES) return Import.Error("الملف أكبر من الحد المسموح")
+        if (text.length > MAX_BYTES) return Import.Error(Reason.TOO_LARGE)
         val root = try {
             JSONObject(text)
         } catch (e: JSONException) {
-            return Import.Error("الملف ليس نسخة احتياطية صالحة")
+            return Import.Error(Reason.NOT_A_BACKUP)
         }
-        if (root.optString("app") != FORMAT) return Import.Error("الملف ليس نسخة احتياطية من هذا التطبيق")
-        if (root.optInt("version", -1) != VERSION) return Import.Error("إصدار النسخة الاحتياطية غير مدعوم")
-        val prefs = root.optJSONObject("prefs") ?: return Import.Error("النسخة الاحتياطية فارغة")
-        if (prefs.length() > MAX_ENTRIES) return Import.Error("النسخة الاحتياطية كبيرة جداً")
+        if (root.optString("app") != FORMAT) return Import.Error(Reason.OTHER_APP)
+        if (root.optInt("version", -1) != VERSION) return Import.Error(Reason.UNSUPPORTED_VERSION)
+        val prefs = root.optJSONObject("prefs") ?: return Import.Error(Reason.EMPTY)
+        if (prefs.length() > MAX_ENTRIES) return Import.Error(Reason.TOO_MANY_ENTRIES)
 
         val entries = LinkedHashMap<String, Any>()
         var skipped = 0
@@ -82,7 +88,7 @@ object BackupCodec {
                 if (entries.remove(it) != null) skipped++
             }
         }
-        if (entries.isEmpty()) return Import.Error("لا توجد بيانات صالحة في الملف")
+        if (entries.isEmpty()) return Import.Error(Reason.NO_VALID_DATA)
         return Import.Ok(entries, skipped)
     }
 
@@ -99,14 +105,19 @@ object BackupCodec {
         return if (typeMatchesKey(key, value)) value else null
     }
 
-    /** Each key keeps the type it has in [PreferencesManager]; a wrong type would crash on read. */
+    /**
+     * Each key keeps the type it has in [PreferencesManager]; a wrong type would crash on read. Every key added to
+     * [ALLOWED_KEYS] that is not a String needs its own case here, or a restore silently drops it.
+     */
     private fun typeMatchesKey(key: String, value: Any): Boolean = when {
         key == "pref_place_lat" || key == "pref_place_lng" -> value is Long
         key.startsWith("pref_place_") -> value is String
         key == "pref_hijri_offset" -> value is Int
         key.endsWith("_hour") || key.endsWith("_minute") -> value is Int
         key.endsWith("_enabled") || key == "pref_occasion_reminder" -> value is Boolean
-        key.startsWith("pref_last_surah") -> value is Int
+        key == "pref_quran_pages_mode" || key == "pref_mushaf_fit" -> value is Boolean
+        key == "pref_last_surah" || key == "pref_last_page" || key == "pref_last_ayah" -> value is Int
+        key.startsWith("pref_font_") -> value is Int
         key.startsWith("deed_") -> if (key.contains("_completed_")) value is Boolean else value is Int
         else -> value is String
     }

@@ -1,15 +1,6 @@
 package com.dailydeeds.reminder.ui.screens
 
-import android.Manifest
-import android.annotation.SuppressLint
-import android.content.Context
-import android.content.pm.PackageManager
-import android.location.LocationManager
-import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,26 +12,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import com.dailydeeds.reminder.adhan.AdhanMode
-import com.dailydeeds.reminder.model.Place
-import com.dailydeeds.reminder.model.PlacePresets
 import com.dailydeeds.reminder.ui.components.PermissionHealthCard
 import com.dailydeeds.reminder.ui.components.cardBorder
 import com.dailydeeds.reminder.ui.components.rememberNow
@@ -49,26 +32,13 @@ import com.dailydeeds.reminder.util.PrayerSchedule
 import com.dailydeeds.reminder.util.TimeFormat
 import com.dailydeeds.reminder.viewmodel.ToolsViewModel
 import java.time.LocalTime
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import androidx.compose.ui.res.stringResource
+import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.labelRes
+import com.dailydeeds.reminder.ui.countdownText
 
 private val TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
-
-@SuppressLint("MissingPermission")
-internal fun lastKnownPlace(context: Context): Place? {
-    if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION)
-        != PackageManager.PERMISSION_GRANTED
-    ) return null
-    val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return null
-    val loc = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER, LocationManager.GPS_PROVIDER)
-        .mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }
-        .maxByOrNull { it.time } ?: return null
-    // The place is stored and exported in backups, so keep only ~1 km precision; prayer times move by seconds.
-    return Place("موقعي الحالي", roundCoordinate(loc.latitude), roundCoordinate(loc.longitude), ZoneId.systemDefault().id)
-}
-
-/** Rounds a latitude or longitude to 2 decimals (about 1.1 km). */
-internal fun roundCoordinate(degrees: Double): Double = Math.round(degrees * 100) / 100.0
 
 @Composable
 fun PrayerTimesScreen(
@@ -80,40 +50,26 @@ fun PrayerTimesScreen(
     val place by viewModel.place.collectAsState()
     val calc by viewModel.prayerContext.collectAsState()
     val configs by viewModel.alarmConfigs.collectAsState()
-    val context = LocalContext.current
-    var menuOpen by remember { mutableStateOf(false) }
-    var showSearch by remember { mutableStateOf(false) }
-    var showCoordinates by remember { mutableStateOf(false) }
-
-    fun useDeviceLocation() {
-        val p = lastKnownPlace(context)
-        if (p == null) {
-            Toast.makeText(context, "تعذّر تحديد الموقع؛ ابحث عن مدينتك أو اخترها من القائمة.", Toast.LENGTH_LONG).show()
-        } else viewModel.setPlace(p)
-    }
-
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) useDeviceLocation()
-    }
 
     // Refreshes every 30 s, so the highlighted "next prayer" and the date roll over without reopening the screen.
     val now by rememberNow()
-    val today = now.toLocalDate()
+    // "Today" is the place's date, not the phone's: they differ when the place is in another time zone.
+    val today = now.withZoneSameInstant(place.zone).toLocalDate()
     val times = remember(place, today, calc) { PrayerSchedule.timesFor(today, place, calc) }
     val next = remember(place, now, calc) { PrayerSchedule.next(now, place, calc) }
 
     val rows: List<Triple<String, LocalTime?, Prayer?>> = listOf(
-        Triple("الإمساك", times.imsak, null),
-        Triple("الفجر", times.fajr, Prayer.FAJR),
-        Triple("الشروق", times.sunrise, null),
-        Triple("الظهر", times.dhuhr, Prayer.DHUHR),
-        Triple("الغروب", times.sunset, null),
-        Triple("المغرب", times.maghrib, Prayer.MAGHRIB),
-        Triple("العشاء", times.isha, Prayer.ISHA),
-        Triple("منتصف الليل الشرعي", times.midnight, null)
+        Triple(stringResource(R.string.time_imsak), times.imsak, null),
+        Triple(stringResource(R.string.prayer_fajr), times.fajr, Prayer.FAJR),
+        Triple(stringResource(R.string.time_sunrise), times.sunrise, null),
+        Triple(stringResource(R.string.prayer_dhuhr), times.dhuhr, Prayer.DHUHR),
+        Triple(stringResource(R.string.time_sunset), times.sunset, null),
+        Triple(stringResource(R.string.prayer_maghrib), times.maghrib, Prayer.MAGHRIB),
+        Triple(stringResource(R.string.prayer_isha), times.isha, Prayer.ISHA),
+        Triple(stringResource(R.string.time_midnight), times.midnight, null)
     )
 
-    ToolScaffold("أوقات الصلاة والأذان", onNavigateBack) {
+    ToolScaffold(stringResource(R.string.prayer_times_title), onNavigateBack) {
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -121,32 +77,14 @@ fun PrayerTimesScreen(
         ) {
             item { PermissionHealthCard() }
             item {
-                Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("المكان: ${place.name}", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-                        next?.let {
-                            Text("الصلاة القادمة: ${it.prayer.nameArabic} عند ${it.time.format(TIME_FORMAT)} • ${TimeFormat.countdown(now, it.time)}")
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Box {
-                                OutlinedButton(onClick = { menuOpen = true }) { Text("مدن مقترحة") }
-                                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                                    PlacePresets.all.forEach { p ->
-                                        DropdownMenuItem(text = { Text(p.name) }, onClick = {
-                                            viewModel.setPlace(p); menuOpen = false
-                                        })
-                                    }
-                                }
-                            }
-                            OutlinedButton(onClick = { showSearch = true }) { Text("بحث") }
-                            OutlinedButton(onClick = {
-                                if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION)
-                                    == PackageManager.PERMISSION_GRANTED
-                                ) useDeviceLocation()
-                                else permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-                            }) { Text("موقعي") }
-                        }
-                        OutlinedButton(onClick = { showCoordinates = true }) { Text("إدخال الإحداثيات") }
+                PlacePickerCard(place, onPick = viewModel::setPlace) {
+                    next?.let {
+                        Text(
+                            stringResource(
+                                R.string.prayer_next_at, stringResource(it.prayer.labelRes), it.time.format(TIME_FORMAT),
+                                countdownText(TimeFormat.countdown(now, it.time))
+                            )
+                        )
                     }
                 }
             }
@@ -162,11 +100,12 @@ fun PrayerTimesScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text(label, style = MaterialTheme.typography.titleSmall)
+                            val estimated = prayer != null && prayer in times.estimated
+                            Text(if (estimated) stringResource(R.string.prayer_estimated, label) else label, style = MaterialTheme.typography.titleSmall)
                             if (prayer != null) {
                                 val mode = configs[prayer]?.mode ?: AdhanMode.OFF
                                 Text(
-                                    "التنبيه: ${mode.labelArabic}",
+                                    stringResource(R.string.prayer_alert_mode, stringResource(mode.labelRes)),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -176,26 +115,28 @@ fun PrayerTimesScreen(
                     }
                 }
             }
-            item {
-                Button(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) { Text("إعدادات الأذان وطريقة الحساب") }
+            if (times.estimated.isNotEmpty()) {
+                item {
+                    Text(
+                        stringResource(R.string.prayer_estimated_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
             item {
-                OutlinedButton(onClick = onOpenQibla, modifier = Modifier.fillMaxWidth()) { Text("اتجاه القبلة") }
+                Button(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.prayer_settings_title)) }
+            }
+            item {
+                OutlinedButton(onClick = onOpenQibla, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.qibla_title)) }
             }
             item {
                 Text(
-                    "الحساب بالفقه الجعفري، وطريقته قابلة للتغيير من الإعدادات. قارن بجدول مرجعك المحلي واحتط عند الحاجة.",
+                    stringResource(R.string.prayer_method_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
-    }
-
-    if (showSearch) {
-        CitySearchDialog(onDismiss = { showSearch = false }, onPick = { viewModel.setPlace(it); showSearch = false })
-    }
-    if (showCoordinates) {
-        CoordinatesDialog(onDismiss = { showCoordinates = false }, onPick = { viewModel.setPlace(it); showCoordinates = false })
     }
 }

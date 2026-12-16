@@ -13,7 +13,9 @@ class VoiceStore(private val context: Context) {
     data class Installed(val id: String, val nameAr: String, val own: Boolean, val file: File)
 
     private val dir: File get() = File(context.filesDir, "voices").also { it.mkdirs() }
-    private val index = context.getSharedPreferences("voice_store", Context.MODE_PRIVATE)
+    // Lazy: the adhan service builds a VoiceStore only to look for a file, and before the first unlock after a
+    // restart this credential-protected index cannot be opened (the file is then missing and the bundled adhan plays).
+    private val index by lazy { context.getSharedPreferences("voice_store", Context.MODE_PRIVATE) }
 
     private fun audioFile(id: String) = File(dir, "$id.audio")
 
@@ -26,7 +28,7 @@ class VoiceStore(private val context: Context) {
             if (!file.isFile || parts.size != 2) null else Installed(id, parts[1], parts[0] == "own", file)
         }.sortedBy { it.nameAr }
 
-    /** The audio file for [voiceId], or null for the system default or a missing file. */
+    /** The downloaded or imported audio file for [voiceId], or null for the app default or a missing file. */
     fun fileFor(voiceId: String): File? =
         if (voiceId == VoiceIds.DEFAULT) null else audioFile(voiceId).takeIf { it.isFile }
 
@@ -54,7 +56,7 @@ class VoiceStore(private val context: Context) {
         val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
             if (it.moveToFirst()) it.getString(0) else null
         }?.substringBeforeLast('.')?.take(60)?.ifBlank { null } ?: "ملف صوتي"
-        val id = "own_" + java.lang.Long.toString(System.currentTimeMillis() / 1000, 36)
+        val id = VoiceIds.newOwnId(System.currentTimeMillis() / 1000) { index.contains(it) || audioFile(it).exists() }
         val part = partFile(id)
         try {
             resolver.openInputStream(uri)?.use { input ->

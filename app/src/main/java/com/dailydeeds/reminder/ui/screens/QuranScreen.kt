@@ -36,32 +36,54 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.dailydeeds.reminder.util.ArabicDigits
 import com.dailydeeds.reminder.model.RevelationType
+import com.dailydeeds.reminder.model.Surah
 import com.dailydeeds.reminder.viewmodel.QuranViewModel
+import androidx.compose.ui.res.stringResource
+import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.localNumber
+import com.dailydeeds.reminder.ui.labelRes
+import com.dailydeeds.reminder.ui.appLocale
+import com.dailydeeds.reminder.ui.surahTitle
 
 @Composable
 fun QuranScreen(
     viewModel: QuranViewModel,
-    onNavigateToSurah: (Int) -> Unit
+    pagesMode: Boolean,
+    lastPage: Int,
+    onPagesModeChange: (Boolean) -> Unit,
+    onNavigateToSurah: (Int) -> Unit,
+    onOpenPage: (Int) -> Unit
 ) {
     val surahs by viewModel.surahs.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
+    var showGoTo by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
+        QuranModeBar(pagesMode, lastPage, onPagesModeChange, onOpenPage, onGoTo = { showGoTo = true })
+        Spacer(modifier = Modifier.height(8.dp))
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { viewModel.onSearchQueryChanged(it) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("ابحث عن سورة بالاسم أو الرقم...", textAlign = TextAlign.Right) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث") },
+            placeholder = { Text(stringResource(R.string.quran_search_hint), textAlign = TextAlign.Start) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { viewModel.onSearchQueryChanged("") }) {
-                        Icon(Icons.Default.Clear, contentDescription = "مسح")
+                        Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.action_clear))
                     }
                 }
             },
@@ -107,7 +129,7 @@ fun QuranScreen(
                                     .padding(horizontal = 8.dp, vertical = 4.dp)
                             ) {
                                 Text(
-                                    text = surah.revelationType.arabicName,
+                                    text = stringResource(surah.revelationType.labelRes),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -116,7 +138,7 @@ fun QuranScreen(
                             Spacer(modifier = Modifier.width(8.dp))
 
                             Text(
-                                text = "${surah.ayahCount} آية",
+                                text = stringResource(R.string.quran_ayah_count, surah.ayahCount.toString()),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -125,13 +147,13 @@ fun QuranScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(horizontalAlignment = Alignment.End) {
                                 Text(
-                                    text = "سورة ${surah.nameArabic}",
+                                    text = surahTitle(surah),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "${surah.nameEnglish} • جزء ${surah.juzStart}",
+                                    text = stringResource(R.string.quran_english_juz, otherName(surah), surah.juzStart.toString()),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -164,4 +186,38 @@ fun QuranScreen(
             }
         }
     }
+
+    if (showGoTo) {
+        GoToPageDialog(onDismiss = { showGoTo = false }, onGo = { showGoTo = false; onOpenPage(it) })
+    }
 }
+
+/** Chooses how the Quran opens: the mushaf page by page, or one surah as a scrolling list of ayahs. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuranModeBar(
+    pagesMode: Boolean,
+    lastPage: Int,
+    onPagesModeChange: (Boolean) -> Unit,
+    onOpenPage: (Int) -> Unit,
+    onGoTo: () -> Unit
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        FilterChip(selected = pagesMode, onClick = { onPagesModeChange(true) }, label = { Text(stringResource(R.string.quran_mode_pages)) })
+        FilterChip(selected = !pagesMode, onClick = { onPagesModeChange(false) }, label = { Text(stringResource(R.string.quran_mode_list)) })
+        if (pagesMode) {
+            OutlinedButton(onClick = { onOpenPage(if (lastPage > 0) lastPage else 1) }) {
+                Text(if (lastPage > 0) stringResource(R.string.quran_continue_page, localNumber(lastPage)) else stringResource(R.string.quran_open_mushaf))
+            }
+            OutlinedButton(onClick = onGoTo) { Text(stringResource(R.string.quran_page_or_juz)) }
+        }
+    }
+}
+
+/** The surah's second name under its heading: the Arabic name in the English UI, the English name otherwise. */
+@Composable
+private fun otherName(surah: Surah): String = if (appLocale().language == "en") surah.nameArabic else surah.nameEnglish

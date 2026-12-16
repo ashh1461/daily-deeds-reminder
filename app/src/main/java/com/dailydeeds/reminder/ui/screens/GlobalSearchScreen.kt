@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -40,13 +41,20 @@ import androidx.compose.ui.unit.sp
 import com.dailydeeds.reminder.model.SearchResultItem
 import com.dailydeeds.reminder.model.SearchResultType
 import com.dailydeeds.reminder.viewmodel.SearchViewModel
+import androidx.compose.ui.res.stringResource
+import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.labelRes
+import com.dailydeeds.reminder.data.QuranRepository
+import com.dailydeeds.reminder.ui.localNumber
+import com.dailydeeds.reminder.ui.surahDisplayName
+import com.dailydeeds.reminder.ui.surahTitle
 
 @Composable
 fun GlobalSearchScreen(
     viewModel: SearchViewModel,
     onNavigateToQuran: (surahNumber: Int, ayahNumber: Int?) -> Unit,
     onNavigateToMafatih: (itemId: String) -> Unit,
-    onNavigateToWeekday: (com.dailydeeds.reminder.model.DayContentKind) -> Unit,
+    onNavigateToWeekday: (com.dailydeeds.reminder.model.DayContentKind, java.time.DayOfWeek?) -> Unit,
     onNavigateToDeed: (Int) -> Unit,
     onSearchMizan: (String) -> Unit,
     onNavigateBack: () -> Unit
@@ -55,7 +63,7 @@ fun GlobalSearchScreen(
     val selectedFilter by viewModel.selectedFilter.collectAsState()
     val results by viewModel.results.collectAsState()
 
-    ToolScaffold("البحث", onNavigateBack) {
+    ToolScaffold(stringResource(R.string.search_title), onNavigateBack) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -65,12 +73,12 @@ fun GlobalSearchScreen(
             value = query,
             onValueChange = { viewModel.onQueryChanged(it) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("ابحث في القرآن والمفاتيح والصحيفة والأعمال...", textAlign = TextAlign.Right) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث") },
+            placeholder = { Text(stringResource(R.string.search_hint), textAlign = TextAlign.Start) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { viewModel.onQueryChanged("") }) {
-                        Icon(Icons.Default.Clear, contentDescription = "مسح")
+                        Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.action_clear))
                     }
                 }
             },
@@ -90,7 +98,7 @@ fun GlobalSearchScreen(
                     onClick = { viewModel.setFilter(filter) },
                     label = {
                         Text(
-                            text = filter.labelArabic,
+                            text = stringResource(filter.labelRes),
                             fontWeight = if (filter == selectedFilter) FontWeight.Bold else FontWeight.Normal
                         )
                     },
@@ -112,7 +120,7 @@ fun GlobalSearchScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "لم يتم العثور على نتائج تطابق: \"$query\"",
+                    text = stringResource(R.string.search_no_results, query),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -139,7 +147,7 @@ fun GlobalSearchScreen(
                                     }
                                 }
                                 SearchResultType.DEEDS -> item.deedId?.let(onNavigateToDeed)
-                                SearchResultType.WEEKDAY -> item.weekdayKind?.let(onNavigateToWeekday)
+                                SearchResultType.WEEKDAY -> item.weekdayKind?.let { onNavigateToWeekday(it, item.weekdayDay) }
                                 SearchResultType.ALL -> {}
                             }
                         }
@@ -149,7 +157,7 @@ fun GlobalSearchScreen(
                 if (query.isNotBlank()) {
                     item {
                         OutlinedButton(onClick = { onSearchMizan(query) }, modifier = Modifier.fillMaxWidth()) {
-                            Text("ابحث عن «$query» في تفسير الميزان كاملاً")
+                            Text(stringResource(R.string.search_in_mizan, query))
                         }
                     }
                 }
@@ -167,6 +175,7 @@ private fun SearchResultCard(
     item: SearchResultItem,
     onClick: () -> Unit
 ) {
+    val wording = resultWording(item)
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -200,14 +209,14 @@ private fun SearchResultCard(
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = item.type.labelArabic,
+                        text = stringResource(item.type.labelRes),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 Text(
-                    text = item.title,
+                    text = wording.first,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -218,12 +227,31 @@ private fun SearchResultCard(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = item.snippet,
+                text = wording.second,
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Right,
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+}
+
+/**
+ * A result's title and snippet. The repository words Quran results in Arabic, so a surah's name and place are worded
+ * here in the app language; an ayah's own text stays as it is, and other results show the book's own titles.
+ */
+@Composable
+private fun resultWording(item: SearchResultItem): Pair<String, String> {
+    val number = item.surahNumber
+    val surah = remember(number) { number?.let { QuranRepository().getSurahByNumber(it) } }
+    if (item.type != SearchResultType.QURAN || surah == null) return item.title to item.snippet
+    return if (item.isSurah) {
+        surahTitle(surah) to stringResource(
+            R.string.quran_surah_meta, stringResource(surah.revelationType.labelRes),
+            surah.ayahCount.toString(), surah.juzStart.toString()
+        )
+    } else {
+        stringResource(R.string.favorites_ayah_title, surahDisplayName(surah), localNumber(item.ayahNumber ?: 1)) to item.snippet
     }
 }

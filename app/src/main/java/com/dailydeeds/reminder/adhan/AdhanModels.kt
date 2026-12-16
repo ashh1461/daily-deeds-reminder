@@ -15,8 +15,29 @@ enum class AdhanMode(val id: String, val labelArabic: String) {
 }
 
 object VoiceIds {
-    /** The phone's default notification/alarm sound; always available. */
+    /**
+     * The app's default adhan, which plays the bundled [BundledVoices.DEFAULT_ID] recording. Configs saved before
+     * audio was bundled also hold this id; they now get the bundled adhan instead of the phone's tone.
+     */
     const val DEFAULT = "default"
+
+    /** The phone's notification sound, only when the user picks it. */
+    const val SYSTEM_TONE = "system_tone"
+
+    /** Starts the id of every voice the user imports from their own files; no downloadable voice may use it. */
+    const val OWN_PREFIX = "own_"
+
+    /**
+     * A new id for an imported voice: the prefix and the time in base 36, with `_2`, `_3`... added when that id is
+     * [isTaken] (two imports in the same second).
+     */
+    fun newOwnId(epochSeconds: Long, isTaken: (String) -> Boolean): String {
+        val base = OWN_PREFIX + java.lang.Long.toString(epochSeconds, 36)
+        if (!isTaken(base)) return base
+        var n = 2
+        while (isTaken("${base}_$n")) n++
+        return "${base}_$n"
+    }
 }
 
 /** Per-prayer alarm configuration. */
@@ -63,21 +84,33 @@ data class AdhanGlobalSettings(
     val followRinger: Boolean = true,
     val vibrate: Boolean = true,
     val snoozeMinutes: Int = 5,
-    /** Hard stop for a playing adhan. */
-    val maxSeconds: Int = 300
+    /** Time limit of a playing adhan, in seconds. A bundled adhan always plays to its end (AdhanService); only a restored backup can change this. */
+    val maxSeconds: Int = 300,
+    /** The power button (screen off) or either volume key stops a playing adhan. */
+    val hardwareStop: Boolean = true,
+    /** The adhan starts quietly and rises to full volume over a few seconds ([AdhanFade]). Off by default. */
+    val fadeIn: Boolean = false
 ) {
     init {
         require(snoozeMinutes in 1..30 && maxSeconds in 30..900)
     }
 
-    fun encode(): String = "$followRinger,$vibrate,$snoozeMinutes,$maxSeconds"
+    fun encode(): String = "$followRinger,$vibrate,$snoozeMinutes,$maxSeconds,$hardwareStop,$fadeIn"
 
     companion object {
+        /**
+         * Accepts the 4-field form written before v1.8.1.4 (no hardware-stop flag: it defaults to on) and the 5-field
+         * form written before v1.8.4 (no fade-in flag: it defaults to off).
+         */
         fun decode(raw: String?): AdhanGlobalSettings? {
             val p = raw?.split(',') ?: return null
-            if (p.size != 4) return null
+            if (p.size !in 4..6) return null
             return try {
-                AdhanGlobalSettings(p[0].toBooleanStrict(), p[1].toBooleanStrict(), p[2].toInt(), p[3].toInt())
+                AdhanGlobalSettings(
+                    p[0].toBooleanStrict(), p[1].toBooleanStrict(), p[2].toInt(), p[3].toInt(),
+                    if (p.size >= 5) p[4].toBooleanStrict() else true,
+                    if (p.size == 6) p[5].toBooleanStrict() else false
+                )
             } catch (_: IllegalArgumentException) {
                 null
             }

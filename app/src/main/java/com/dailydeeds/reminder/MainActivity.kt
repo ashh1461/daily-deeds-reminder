@@ -15,18 +15,35 @@ import com.dailydeeds.reminder.ui.screens.QadaScreen
 import com.dailydeeds.reminder.ui.screens.RamadanScreen
 import com.dailydeeds.reminder.ui.screens.TasbihScreen
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
+import com.dailydeeds.reminder.service.AdhanService
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Book
@@ -43,34 +60,41 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.dailydeeds.reminder.data.FavoriteKey
 import com.dailydeeds.reminder.data.PreferencesManager
+import com.dailydeeds.reminder.data.QuranPages
+import com.dailydeeds.reminder.data.QuranResume
 import com.dailydeeds.reminder.model.DayContentKind
 import com.dailydeeds.reminder.model.DeedCategory
 import com.dailydeeds.reminder.notification.AlarmScheduler
 import com.dailydeeds.reminder.notification.NotificationHelper
 import com.dailydeeds.reminder.ui.components.AppTopBar
 import com.dailydeeds.reminder.ui.screens.CalendarScreen
+import com.dailydeeds.reminder.ui.screens.LunarMonthsScreen
 import com.dailydeeds.reminder.ui.screens.FavoritesScreen
 import com.dailydeeds.reminder.ui.screens.GlobalSearchScreen
 import com.dailydeeds.reminder.ui.screens.MafatihReaderScreen
 import com.dailydeeds.reminder.ui.screens.MafatihScreen
 import com.dailydeeds.reminder.ui.screens.PrayerTimesScreen
 import com.dailydeeds.reminder.ui.screens.QiblaScreen
+import com.dailydeeds.reminder.ui.screens.QuranMushafScreen
 import com.dailydeeds.reminder.ui.screens.QuranReaderScreen
 import com.dailydeeds.reminder.ui.screens.QuranScreen
 import com.dailydeeds.reminder.ui.screens.ReaderCounterScreen
@@ -78,6 +102,8 @@ import com.dailydeeds.reminder.ui.screens.SahifaScreen
 import com.dailydeeds.reminder.ui.screens.SettingsScreen
 import com.dailydeeds.reminder.ui.screens.TodayScreen
 import com.dailydeeds.reminder.ui.screens.WeekdayContentScreen
+import com.dailydeeds.reminder.ui.screens.WeekdayRoute
+import java.time.DayOfWeek
 import com.dailydeeds.reminder.ui.screens.WorshipHubScreen
 import com.dailydeeds.reminder.ui.theme.DailyReminderTheme
 import com.dailydeeds.reminder.viewmodel.MafatihViewModel
@@ -86,6 +112,9 @@ import com.dailydeeds.reminder.viewmodel.QuranViewModel
 import com.dailydeeds.reminder.viewmodel.SahifaViewModel
 import com.dailydeeds.reminder.viewmodel.SearchViewModel
 import com.dailydeeds.reminder.viewmodel.ToolsViewModel
+import com.dailydeeds.reminder.util.LocaleSupport
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
 
 class MainActivity : ComponentActivity() {
 
@@ -97,12 +126,22 @@ class MainActivity : ComponentActivity() {
             AlarmScheduler.scheduleAllReminders(this)
         }
 
+    // The UI language picked in Settings (v1.9.0); changing it recreates the activity, which comes back through here.
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleSupport.localized(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Android 15+ draws every app edge to edge when it targets SDK 35+; doing it on all versions keeps one layout.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         NotificationHelper.createNotificationChannel(this)
         // Only on a fresh start: a recreated activity (rotation, theme change) keeps the category the user picked.
-        if (savedInstanceState == null) applyReminderCategory(intent)
+        if (savedInstanceState == null) {
+            applyReminderCategory(intent)
+            stopAdhanIfAsked(intent)
+        }
 
         // Alarms are always scheduled; the permission prompt is shown once, not on every launch. If it was
         // declined, the permission-health card in Settings and the worship hub explains how to enable it.
@@ -139,6 +178,18 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         applyReminderCategory(intent)
+        stopAdhanIfAsked(intent)
+        // On a fresh start the app opens on Today anyway; while it is open, a tap leaves any pushed screen or tab.
+        if (intent.getBooleanExtra(NotificationHelper.EXTRA_OPEN_TODAY, false)) viewModel.requestToday()
+    }
+
+    /** A tap on the playing-adhan notification opens the app with this extra: the tap also silences the adhan. */
+    private fun stopAdhanIfAsked(intent: Intent) {
+        if (intent.getBooleanExtra(AdhanService.EXTRA_STOP_ADHAN, false)) {
+            AdhanService.stop(this)
+            // Handled once: a later recreation from this intent must not stop a newer adhan.
+            intent.removeExtra(AdhanService.EXTRA_STOP_ADHAN)
+        }
     }
 
     override fun onResume() {
@@ -153,34 +204,39 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class AppTab(val route: String, val label: String, val title: String, val icon: ImageVector)
+private data class AppTab(val route: String, @StringRes val label: Int, @StringRes val title: Int, val icon: ImageVector)
 
 /** The five bottom tabs. Search, Favorites and Settings live in the shared top bar. */
 private val appTabs = listOf(
-    AppTab("home", "اليوم", "اليوم", Icons.Default.Today),
-    AppTab("worship", "العبادات", "العبادات", Icons.Default.Mosque),
-    AppTab("quran", "القرآن", "القرآن الكريم", Icons.Default.AutoStories),
-    AppTab("mafatih", "المفاتيح", "مفاتيح الجنان", Icons.Default.MenuBook),
-    AppTab("sahifa", "الصحيفة", "الصحيفة السجادية", Icons.Default.Book)
+    AppTab("home", R.string.tab_today, R.string.tab_today, Icons.Default.Today),
+    AppTab("worship", R.string.tab_worship, R.string.tab_worship, Icons.Default.Mosque),
+    AppTab("quran", R.string.tab_quran, R.string.tab_quran_title, Icons.Default.AutoStories),
+    AppTab("mafatih", R.string.tab_mafatih, R.string.tab_mafatih_title, Icons.Default.MenuBook),
+    AppTab("sahifa", R.string.tab_sahifa, R.string.tab_sahifa_title, Icons.Default.Book)
 )
 
 @Composable
 fun AppNavigation(
     mainViewModel: MainViewModel,
-    toolsViewModel: ToolsViewModel,
-    quranViewModel: QuranViewModel = viewModel(),
-    mafatihViewModel: MafatihViewModel = viewModel(),
-    sahifaViewModel: SahifaViewModel = viewModel(),
-    searchViewModel: SearchViewModel = viewModel(),
-    voiceViewModel: VoiceViewModel = viewModel(),
-    worshipViewModel: WorshipViewModel = viewModel()
+    toolsViewModel: ToolsViewModel
 ) {
     // MizanViewModel copies the 24 MB book the first time it is created, so it is fetched only when a Mizan screen
     // or a Mizan search needs it, not at cold start. It stays activity-scoped so all Mizan screens share it.
     val activityOwner = checkNotNull(LocalViewModelStoreOwner.current)
     fun mizan(): MizanViewModel = ViewModelProvider(activityOwner)[MizanViewModel::class.java]
+    // The other screen view models are also created on first use (the Today tab needs none of them), so a cold start
+    // neither loads the Quran, Mafatih and Sahifa data nor builds the search index.
+    val vms = remember(activityOwner) { LazyViewModels(activityOwner) }
 
     val navController = rememberNavController()
+    LaunchedEffect(navController) {
+        mainViewModel.openToday.collect {
+            navController.navigate("home") {
+                popUpTo("home")
+                launchSingleTop = true
+            }
+        }
+    }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val currentTab = appTabs.firstOrNull { it.route == currentRoute }
@@ -188,16 +244,37 @@ fun AppNavigation(
     fun go(route: String) = navController.navigate(route)
     fun back() { navController.popBackStack() }
     fun openReader(itemId: String) {
-        mafatihViewModel.selectItem(itemId)
+        vms.mafatih.selectItem(itemId)
         go("mafatih/reader/$itemId")
     }
-    fun openWeekday(kind: DayContentKind) = go(if (kind == DayContentKind.DUA) "duas" else "ziyarat")
+    fun openWeekday(kind: DayContentKind, day: DayOfWeek? = null) = go(WeekdayRoute.of(kind, day))
+
+    // The Quran opens as mushaf pages or as a scrolling list of ayahs, as chosen on the Quran tab.
+    val pagesMode by toolsViewModel.quranPagesMode.collectAsState()
+    val lastPage by toolsViewModel.lastQuranPage.collectAsState()
+    fun openSurah(surah: Int) {
+        if (pagesMode) go("quran/page/${QuranPages.firstPageOfSurah(surah)}")
+        else { vms.quran.selectSurah(surah); go("quran/reader/$surah") }
+    }
+    fun openAyah(surah: Int, ayah: Int) {
+        if (pagesMode) go("quran/page/${QuranPages.pageOf(surah, ayah)}?s=$surah&a=$ayah")
+        else { vms.quran.selectSurah(surah); go("quran/reader/$surah?a=$ayah") }
+    }
+    fun resumeSurah(surah: Int) {
+        val page = toolsViewModel.lastQuranPage.value
+        val ayah = QuranResume.resumeAyah(surah, toolsViewModel.lastSurah.value, toolsViewModel.lastAyah.value)
+        when {
+            pagesMode && page > 0 && QuranPages.page(page).showsSurah(surah) -> go("quran/page/$page")
+            !pagesMode && ayah > 0 -> openAyah(surah, ayah)
+            else -> openSurah(surah)
+        }
+    }
 
     Scaffold(
         topBar = {
             if (currentTab != null) {
                 AppTopBar(
-                    title = currentTab.title,
+                    title = stringResource(currentTab.title),
                     onSearch = { go("search") },
                     onFavorites = { go("favorites") },
                     onSettings = { go("settings") }
@@ -220,8 +297,8 @@ fun AppNavigation(
                                     restoreState = true
                                 }
                             },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label, fontWeight = FontWeight.SemiBold) },
+                            icon = { Icon(tab.icon, contentDescription = stringResource(tab.label)) },
+                            label = { Text(stringResource(tab.label), fontWeight = FontWeight.SemiBold) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                 selectedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -234,12 +311,29 @@ fun AppNavigation(
                 }
             }
         },
-        contentWindowInsets = WindowInsets(0, 0, 0, 0)
+        // Edge to edge: on a tab, the top and bottom bars take the status and navigation bars, so the content only
+        // keeps clear of side cutouts. A pushed screen brings its own Scaffold (which pads the navigation bar), so here
+        // only the status bar is taken, which keeps the adhan banner below it. Consuming the padding stops the nested
+        // Scaffolds and top bars from adding the same insets twice.
+        contentWindowInsets = if (currentTab != null) {
+            WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+        } else {
+            WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+        }
     ) { innerPadding ->
+      // The window no longer shrinks for the keyboard when drawing edge to edge, so the content takes its height. The
+      // navigation bar part is left out: a tab's bottom bar or a pushed screen's own Scaffold already pads it.
+      Column(
+          Modifier
+              .padding(innerPadding)
+              .consumeWindowInsets(innerPadding)
+              .windowInsetsPadding(WindowInsets.ime.exclude(WindowInsets.navigationBars))
+      ) {
+        AdhanPlayingBanner()
         NavHost(
             navController = navController,
             startDestination = "home",
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.weight(1f)
         ) {
             // ---- tabs
             composable("home") {
@@ -248,39 +342,69 @@ fun AppNavigation(
                     tools = toolsViewModel,
                     onOpenDeed = { go("deed/$it") },
                     onOpenRoute = { go(it) },
-                    onResumeSurah = { go("quran/reader/$it") },
+                    onResumeSurah = { resumeSurah(it) },
                     onResumeMafatih = { openReader(it) },
                     onResumeSahifa = { openReader(it) }
                 )
             }
             composable("worship") { WorshipHubScreen(onOpenRoute = { go(it) }) }
             composable("quran") {
-                QuranScreen(viewModel = quranViewModel, onNavigateToSurah = { go("quran/reader/$it") })
+                QuranScreen(
+                    viewModel = vms.quran,
+                    pagesMode = pagesMode,
+                    lastPage = lastPage,
+                    onPagesModeChange = { toolsViewModel.setQuranPagesMode(it) },
+                    onNavigateToSurah = { openSurah(it) },
+                    onOpenPage = { go("quran/page/$it") }
+                )
             }
             composable("mafatih") {
                 MafatihScreen(
-                    viewModel = mafatihViewModel,
+                    viewModel = vms.mafatih,
                     onNavigateToItem = { go("mafatih/reader/$it") },
                     onNavigateToDuas = { go("duas") },
                     onNavigateToZiyarat = { go("ziyarat") }
                 )
             }
             composable("sahifa") {
-                SahifaScreen(viewModel = sahifaViewModel, onOpenItem = { openReader(it) })
+                SahifaScreen(viewModel = vms.sahifa, onOpenItem = { openReader(it) })
             }
 
             // ---- readers
             composable(
-                route = "quran/reader/{surahNumber}",
-                arguments = listOf(navArgument("surahNumber") { type = NavType.IntType })
+                route = "quran/reader/{surahNumber}?a={a}",
+                arguments = listOf(
+                    navArgument("surahNumber") { type = NavType.IntType },
+                    navArgument("a") { type = NavType.IntType; defaultValue = 0 }
+                )
             ) { entry ->
                 val surahNumber = entry.arguments?.getInt("surahNumber") ?: 1
-                quranViewModel.selectSurah(surahNumber)
+                vms.quran.selectSurah(surahNumber)
                 QuranReaderScreen(
                     surahNumber = surahNumber,
-                    viewModel = quranViewModel,
+                    viewModel = vms.quran,
                     tools = toolsViewModel,
                     onOpenMizan = { s, a -> go("mizan/ayah/$s/$a") },
+                    onNavigateBack = { back() },
+                    initialAyah = entry.arguments?.getInt("a") ?: 0
+                )
+            }
+            composable(
+                route = "quran/page/{page}?s={s}&a={a}",
+                arguments = listOf(
+                    navArgument("page") { type = NavType.IntType },
+                    navArgument("s") { type = NavType.IntType; defaultValue = 0 },
+                    navArgument("a") { type = NavType.IntType; defaultValue = 0 }
+                )
+            ) { entry ->
+                val s = entry.arguments?.getInt("s") ?: 0
+                val a = entry.arguments?.getInt("a") ?: 0
+                QuranMushafScreen(
+                    initialPage = entry.arguments?.getInt("page") ?: 1,
+                    highlight = if (s > 0 && a > 0) FavoriteKey.Ayah(s, a) else null,
+                    viewModel = vms.quran,
+                    tools = toolsViewModel,
+                    onOpenMizan = { surah, ayah -> go("mizan/ayah/$surah/$ayah") },
                     onNavigateBack = { back() }
                 )
             }
@@ -291,10 +415,10 @@ fun AppNavigation(
                 val itemId = entry.arguments?.getString("itemId") ?: ""
                 // Selected while composing so that the first frame already shows this item (the reader screens do not
                 // check the id). A no-op when the item is already selected, so a rotation keeps the counter.
-                mafatihViewModel.selectItem(itemId)
+                vms.mafatih.selectItem(itemId)
                 MafatihReaderScreen(
                     itemId = itemId,
-                    viewModel = mafatihViewModel,
+                    viewModel = vms.mafatih,
                     tools = toolsViewModel,
                     onNavigateBack = { back() }
                 )
@@ -313,13 +437,12 @@ fun AppNavigation(
             // ---- pushed screens
             composable("search") {
                 GlobalSearchScreen(
-                    viewModel = searchViewModel,
-                    onNavigateToQuran = { surahNum, _ ->
-                        quranViewModel.selectSurah(surahNum)
-                        go("quran/reader/$surahNum")
+                    viewModel = vms.search,
+                    onNavigateToQuran = { surahNum, ayahNum ->
+                        if (ayahNum != null && ayahNum > 0) openAyah(surahNum, ayahNum) else openSurah(surahNum)
                     },
                     onNavigateToMafatih = { openReader(it) },
-                    onNavigateToWeekday = { openWeekday(it) },
+                    onNavigateToWeekday = { kind, day -> openWeekday(kind, day) },
                     onNavigateToDeed = { go("deed/$it") },
                     onSearchMizan = { query ->
                         mizan().search(query)
@@ -388,9 +511,25 @@ fun AppNavigation(
                     onNavigateBack = { back() }
                 )
             }
-            composable("duas") { WeekdayContentScreen(DayContentKind.DUA, toolsViewModel, onNavigateBack = { back() }) }
-            composable("ziyarat") { WeekdayContentScreen(DayContentKind.ZIYARAT, toolsViewModel, onNavigateBack = { back() }) }
+            DayContentKind.values().forEach { kind ->
+                composable(
+                    route = WeekdayRoute.pattern(kind),
+                    arguments = listOf(
+                        navArgument(WeekdayRoute.DAY_ARG) { type = NavType.StringType; nullable = true; defaultValue = null }
+                    )
+                ) { entry ->
+                    WeekdayContentScreen(
+                        kind,
+                        toolsViewModel,
+                        onNavigateBack = { back() },
+                        initialDay = WeekdayRoute.parseDay(entry.arguments?.getString(WeekdayRoute.DAY_ARG))
+                    )
+                }
+            }
             composable("calendar") { CalendarScreen(toolsViewModel, onNavigateBack = { back() }) }
+            composable("lunar_months") {
+                LunarMonthsScreen(toolsViewModel, onNavigateBack = { back() }, onOpenItem = { openReader(it) })
+            }
             composable("prayer") {
                 PrayerTimesScreen(
                     toolsViewModel,
@@ -400,33 +539,67 @@ fun AppNavigation(
                 )
             }
             composable("prayer/settings") {
-                PrayerSettingsScreen(toolsViewModel, voiceViewModel, onNavigateBack = { back() }, onOpenVoices = { go("prayer/voices") })
+                PrayerSettingsScreen(toolsViewModel, vms.voice, onNavigateBack = { back() }, onOpenVoices = { go("prayer/voices") })
             }
-            composable("prayer/voices") { VoicePacksScreen(voiceViewModel, onNavigateBack = { back() }) }
-            composable("tasbih") { TasbihScreen(worshipViewModel, onNavigateBack = { back() }) }
-            composable("qada") { QadaScreen(worshipViewModel, onNavigateBack = { back() }) }
-            composable("ramadan") { RamadanScreen(toolsViewModel, worshipViewModel, onNavigateBack = { back() }) }
-            composable("ayat") { AyatScreen(toolsViewModel, worshipViewModel, onNavigateBack = { back() }) }
-            composable("khums") { KhumsScreen(toolsViewModel, worshipViewModel, onNavigateBack = { back() }) }
+            composable("prayer/voices") { VoicePacksScreen(vms.voice, onNavigateBack = { back() }) }
+            composable("tasbih") { TasbihScreen(vms.worship, onNavigateBack = { back() }) }
+            composable("qada") { QadaScreen(vms.worship, onNavigateBack = { back() }) }
+            composable("ramadan") { RamadanScreen(toolsViewModel, vms.worship, onNavigateBack = { back() }) }
+            composable("ayat") { AyatScreen(toolsViewModel, vms.worship, onNavigateBack = { back() }) }
+            composable("khums") { KhumsScreen(toolsViewModel, vms.worship, onNavigateBack = { back() }) }
             composable("qibla") { QiblaScreen(toolsViewModel, onNavigateBack = { back() }) }
             composable("favorites") {
                 FavoritesScreen(
                     viewModel = toolsViewModel,
                     onNavigateBack = { back() },
-                    onOpenSurah = { go("quran/reader/$it") },
+                    onOpenAyah = { s, a -> openAyah(s, a) },
                     onOpenMafatih = { openReader(it) },
-                    onOpenWeekday = { openWeekday(it) }
+                    onOpenWeekday = { kind, day -> openWeekday(kind, day) }
                 )
             }
             composable("settings") {
                 SettingsScreen(
                     viewModel = mainViewModel,
                     tools = toolsViewModel,
-                    worship = worshipViewModel,
+                    worship = vms.worship,
                     onNavigateBack = { back() },
                     onOpenRoute = { go(it) }
                 )
             }
+        }
+      }
+    }
+}
+
+/** Activity-scoped view models, each created the first time a screen asks for it. */
+private class LazyViewModels(owner: ViewModelStoreOwner) {
+    private val provider = ViewModelProvider(owner)
+    val quran: QuranViewModel by lazy { provider[QuranViewModel::class.java] }
+    val mafatih: MafatihViewModel by lazy { provider[MafatihViewModel::class.java] }
+    val sahifa: SahifaViewModel by lazy { provider[SahifaViewModel::class.java] }
+    val search: SearchViewModel by lazy { provider[SearchViewModel::class.java] }
+    val voice: VoiceViewModel by lazy { provider[VoiceViewModel::class.java] }
+    val worship: WorshipViewModel by lazy { provider[WorshipViewModel::class.java] }
+}
+
+/** Shown on every screen while an adhan plays, so it can always be stopped from inside the app. */
+@Composable
+private fun AdhanPlayingBanner() {
+    val playing by AdhanService.playing.collectAsState()
+    if (!playing) return
+    val context = LocalContext.current
+    Surface(color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                stringResource(R.string.adhan_playing_now),
+                Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.onErrorContainer,
+                fontWeight = FontWeight.SemiBold
+            )
+            Button(onClick = { AdhanService.stop(context) }) { Text(stringResource(R.string.adhan_stop)) }
         }
     }
 }

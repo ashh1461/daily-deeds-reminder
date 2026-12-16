@@ -68,7 +68,8 @@ class SearchRepository(
                     title = "سورة ${surah.nameArabic} (${surah.nameEnglish})",
                     snippet = "سورة ${surah.revelationType.arabicName}، عدد آياتها ${surah.ayahCount}، في الجزء ${surah.juzStart}",
                     surahNumber = surah.number,
-                    ayahNumber = 1
+                    ayahNumber = 1,
+                    isSurah = true
                 )
             }
             for (ayah in quranRepo.getAyahsForSurah(surah.number)) {
@@ -123,7 +124,8 @@ class SearchRepository(
             type = SearchResultType.WEEKDAY,
             title = content.title,
             snippet = createSnippet(content.text, q),
-            weekdayKind = content.kind
+            weekdayKind = content.kind,
+            weekdayDay = content.day
         )
     }
 

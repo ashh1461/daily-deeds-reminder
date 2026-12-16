@@ -24,10 +24,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import com.dailydeeds.reminder.data.QuranResume
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import com.dailydeeds.reminder.ui.components.KeepScreenOn
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material.icons.filled.ZoomOut
@@ -52,6 +62,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dailydeeds.reminder.viewmodel.QuranViewModel
+import androidx.compose.ui.res.stringResource
+import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.localNumber
+import com.dailydeeds.reminder.ui.labelRes
+import com.dailydeeds.reminder.ui.surahTitle
+import com.dailydeeds.reminder.ui.theme.RtlContent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,15 +76,38 @@ fun QuranReaderScreen(
     viewModel: QuranViewModel,
     tools: ToolsViewModel,
     onOpenMizan: (Int, Int) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    initialAyah: Int = 0
 ) {
     val surah by viewModel.selectedSurah.collectAsState()
     val ayahs by viewModel.ayahs.collectAsState()
     val fontSizeSp by viewModel.fontSizeSp.collectAsState()
 
     val favorites by tools.favorites.collectAsState()
+    KeepScreenOn()
+    val listState = rememberLazyListState()
     val currentSurah = surah ?: return
     LaunchedEffect(currentSurah.number) { tools.recordSurah(currentSurah.number) }
+    // When a scroll by the reader ends, the ayah at the top is saved, so «تابع من حيث توقفت» reopens there. The first
+    // value (no scroll yet) is skipped: opening the surah must not overwrite the saved ayah with its first one.
+    val currentAyahs by rememberUpdatedState(ayahs)
+    LaunchedEffect(currentSurah.number) {
+        snapshotFlow { listState.isScrollInProgress }.drop(1).filter { !it }.collect {
+            val list = currentAyahs
+            if (list.isNotEmpty() && list.first().surahNumber == currentSurah.number) {
+                tools.recordAyah(currentSurah.number, QuranResume.ayahOfFirstVisible(listState.firstVisibleItemIndex, list.size))
+            }
+        }
+    }
+    // Opened from search or favorites: bring that ayah into view once (item 0 is the surah banner, so ayah n is
+    // item n). Saved, so coming back from Mizan or rotating keeps the reader where it was scrolled since.
+    var jumped by rememberSaveable(currentSurah.number, initialAyah) { mutableStateOf(false) }
+    LaunchedEffect(currentSurah.number, initialAyah, ayahs.size) {
+        if (!jumped && initialAyah in 1..ayahs.size && ayahs.first().surahNumber == currentSurah.number) {
+            listState.scrollToItem(initialAyah)
+            jumped = true
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -76,12 +115,15 @@ fun QuranReaderScreen(
                 title = {
                     Column(horizontalAlignment = Alignment.End, modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            text = "سورة ${currentSurah.nameArabic}",
+                            text = surahTitle(currentSurah),
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.titleMedium
                         )
                         Text(
-                            text = "${currentSurah.revelationType.arabicName} • ${currentSurah.ayahCount} آية • جزء ${currentSurah.juzStart}",
+                            text = stringResource(
+                                R.string.quran_surah_meta, stringResource(currentSurah.revelationType.labelRes),
+                                currentSurah.ayahCount.toString(), currentSurah.juzStart.toString()
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -89,15 +131,15 @@ fun QuranReaderScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "رجوع")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
                 actions = {
                     IconButton(onClick = { viewModel.increaseFontSize() }) {
-                        Icon(Icons.Default.ZoomIn, contentDescription = "تكبير الخط")
+                        Icon(Icons.Default.ZoomIn, contentDescription = stringResource(R.string.font_larger))
                     }
                     IconButton(onClick = { viewModel.decreaseFontSize() }) {
-                        Icon(Icons.Default.ZoomOut, contentDescription = "تصغير الخط")
+                        Icon(Icons.Default.ZoomOut, contentDescription = stringResource(R.string.font_smaller))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -105,13 +147,14 @@ fun QuranReaderScreen(
                 )
             )
         }
-    ) { paddingValues ->
+    ) { paddingValues -> RtlContent {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
             LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -127,7 +170,10 @@ fun QuranReaderScreen(
                                 textAlign = TextAlign.Center
                             )
                             Text(
-                                text = "${currentSurah.revelationType.arabicName} • ${currentSurah.ayahCount} آية • الجزء ${currentSurah.juzStart}",
+                                text = stringResource(
+                                    R.string.quran_surah_meta, stringResource(currentSurah.revelationType.labelRes),
+                                    currentSurah.ayahCount.toString(), currentSurah.juzStart.toString()
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color.White.copy(alpha = 0.85f)
                             )
@@ -166,7 +212,7 @@ fun QuranReaderScreen(
                                 IconButton(onClick = { tools.toggleFavorite(fav) }) {
                                     Icon(
                                         if (fav in favorites) Icons.Default.Star else Icons.Default.StarBorder,
-                                        contentDescription = "المفضلة",
+                                        contentDescription = stringResource(R.string.action_favorites),
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
@@ -175,10 +221,10 @@ fun QuranReaderScreen(
                                 ) {
                                     Icon(
                                         Icons.Default.MenuBook,
-                                        contentDescription = "تفسير الميزان",
+                                        contentDescription = stringResource(R.string.hub_mizan),
                                         modifier = Modifier.padding(end = 4.dp)
                                     )
-                                    Text("تفسير الميزان", style = MaterialTheme.typography.labelMedium)
+                                    Text(stringResource(R.string.hub_mizan), style = MaterialTheme.typography.labelMedium)
                                 }
                                 }
 
@@ -221,4 +267,5 @@ fun QuranReaderScreen(
             }
         }
     }
+}
 }

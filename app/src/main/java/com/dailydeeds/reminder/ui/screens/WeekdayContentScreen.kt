@@ -63,6 +63,12 @@ import com.dailydeeds.reminder.data.WeekdayRepository
 import com.dailydeeds.reminder.model.DayContentKind
 import java.time.DayOfWeek
 import java.time.LocalDate
+import androidx.compose.ui.res.stringResource
+import com.dailydeeds.reminder.R
+import com.dailydeeds.reminder.ui.theme.RtlContent
+import com.dailydeeds.reminder.calendar.CalendarNames
+import com.dailydeeds.reminder.ui.appLanguage
+import com.dailydeeds.reminder.ui.labelRes
 
 /**
  * شاشة الأدعية أو الزيارات الأسبوعية: شريط أيام الأسبوع (مع تمييز اليوم الحالي)
@@ -70,9 +76,15 @@ import java.time.LocalDate
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WeekdayContentScreen(kind: DayContentKind, tools: ToolsViewModel, onNavigateBack: (() -> Unit)? = null) {
+fun WeekdayContentScreen(
+    kind: DayContentKind,
+    tools: ToolsViewModel,
+    onNavigateBack: (() -> Unit)? = null,
+    initialDay: DayOfWeek? = null
+) {
     val today = remember(kind) { LocalDate.now().dayOfWeek }
-    var selectedName by rememberSaveable(kind.name) { mutableStateOf(today.name) }
+    // Opened from a favourite or a search result, the screen starts on that item's day rather than today.
+    var selectedName by rememberSaveable(kind.name, initialDay?.name) { mutableStateOf((initialDay ?: today).name) }
     var fontSize by rememberSaveable(kind.name + "_font") { mutableIntStateOf(21) }
     val selectedDay = DayOfWeek.valueOf(selectedName)
     val content = WeekdayRepository.get(kind, selectedDay)
@@ -88,14 +100,14 @@ fun WeekdayContentScreen(kind: DayContentKind, tools: ToolsViewModel, onNavigate
                 navigationIcon = {
                     if (onNavigateBack != null) {
                         IconButton(onClick = onNavigateBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
                         }
                     }
                 },
                 title = {
                     Column {
                         Text(
-                            text = kind.titleArabic,
+                            text = stringResource(kind.labelRes),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 21.sp
@@ -103,7 +115,7 @@ fun WeekdayContentScreen(kind: DayContentKind, tools: ToolsViewModel, onNavigate
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "من مفاتيح الجنان • أعمال أيام الأسبوع",
+                            text = stringResource(R.string.weekday_source),
                             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -113,31 +125,31 @@ fun WeekdayContentScreen(kind: DayContentKind, tools: ToolsViewModel, onNavigate
                     IconButton(onClick = { tools.toggleFavorite(favKey) }) {
                         Icon(
                             if (favKey in favorites) Icons.Default.Star else Icons.Default.StarBorder,
-                            contentDescription = "المفضلة",
+                            contentDescription = stringResource(R.string.action_favorites),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
                     IconButton(onClick = { if (fontSize > 16) fontSize -= 2 }) {
                         Icon(
                             Icons.Default.TextDecrease,
-                            contentDescription = "تصغير الخط",
+                            contentDescription = stringResource(R.string.font_smaller),
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     IconButton(onClick = { if (fontSize < 34) fontSize += 2 }) {
                         Icon(
                             Icons.Default.TextIncrease,
-                            contentDescription = "تكبير الخط",
+                            contentDescription = stringResource(R.string.font_larger),
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     IconButton(onClick = {
                         clipboard.setText(AnnotatedString("${content.title}\n\n${content.text}"))
-                        Toast.makeText(context, "تم نسخ النص", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.text_copied), Toast.LENGTH_SHORT).show()
                     }) {
                         Icon(
                             Icons.Default.ContentCopy,
-                            contentDescription = "نسخ النص",
+                            contentDescription = stringResource(R.string.copy_text),
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -146,7 +158,7 @@ fun WeekdayContentScreen(kind: DayContentKind, tools: ToolsViewModel, onNavigate
             )
         },
         containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+    ) { innerPadding -> RtlContent {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -227,6 +239,7 @@ fun WeekdayContentScreen(kind: DayContentKind, tools: ToolsViewModel, onNavigate
         }
     }
 }
+}
 
 @Composable
 private fun DaySelectorRow(
@@ -247,14 +260,14 @@ private fun DaySelectorRow(
                 label = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = WeekdayRepository.dayNameArabic(day),
+                            text = CalendarNames.weekday(day, appLanguage()),
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )
                         if (isToday) {
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = "اليوم",
+                                text = stringResource(R.string.days_today),
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (day == selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.secondary

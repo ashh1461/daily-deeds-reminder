@@ -19,7 +19,8 @@ import kotlinx.coroutines.withContext
 sealed interface MizanState {
     object Loading : MizanState
     class Ready(val data: MizanData) : MizanState
-    class Failed(val message: String) : MizanState
+    /** The screen shows R.string.mizan_failed in the app language. */
+    object Failed : MizanState
 }
 
 data class MizanSearchState(
@@ -54,7 +55,7 @@ class MizanViewModel(app: Application) : AndroidViewModel(app) {
             _state.value = runCatching { MizanStore.open(getApplication()) }.fold({ MizanState.Ready(it) }, {
                 // The technical reason goes to the log; the screen shows a plain Arabic message.
                 Log.w(TAG, "could not open the Mizan book", it)
-                MizanState.Failed(FAILED_MESSAGE)
+                MizanState.Failed
             })
             pendingQuery?.let { pending ->
                 pendingQuery = null
@@ -107,7 +108,5 @@ class MizanViewModel(app: Application) : AndroidViewModel(app) {
 
     private companion object {
         const val TAG = "MizanViewModel"
-        const val FAILED_MESSAGE =
-            "تعذّر فتح تفسير الميزان. أعد المحاولة، وإن تكرّر ذلك فتأكّد من وجود مساحة فارغة في الجهاز (نحو 25 ميغابايت)."
     }
 }
